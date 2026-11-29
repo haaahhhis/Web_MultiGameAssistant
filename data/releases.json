@@ -1,5 +1,34 @@
 [
   {
+    "tag_name": "v2.3.0",
+    "name": "MultiGameAssistant 2.3.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-11-29T14:56:11Z",
+    "html_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/tag/v2.3.0",
+    "body": "## 日常、周常和日报\n\n- 游戏页新增「日常 · 周常」：脚本日志或任务成功时自动勾上，到游戏的每日、每周重置时间清空；也可以手动勾、自己添加或隐藏。混沌回忆、卫戍协议这类周期活动在活动日程里单独列为「周期玩法」。\n- 勾选记录分得清是谁勾的：脚本日志、脚本任务成功、agent 记的（附上它看到的证据）、你自己勾的。agent 不再能把自己勾的记成你勾的。\n- 新加日常周常或换了脚本包后，会回头读这一期早些时候的运行记录补勾；你自己写的脚本包替换官方包时，官方包里的日常周常照样保留。\n- 日报先说日常、周常还差哪几项、什么时候重置，周常快重置还没做完会提醒。\n- 明日方舟（PRTS 寻访）和原神（米哈游日历）补上卡池信息。\n\n## 没有专门适配的脚本\n\n- 只有 .bat / .cmd / .ps1 启动器的脚本现在能运行了（以前直接启动失败）。\n- 「脚本」写脚本包时，日志规则写错（会匹配每一行、或者一行都对不上）、在脚本自己会重试的警告上停掉任务，都会被拦下来要求改正。\n- 脚本已经有脚本包时不再显示「让 agent 改进」，改进用「优化脚本」。\n\n## 模拟器里的游戏\n\n- 在模拟器里认出脚本要玩的是哪个游戏：按官服、B服、国际服等各客户端的包名查找，显示应用名和图标；装的不是官服时可以存给这个脚本。\n- 游戏页头像在模拟器里玩的游戏优先用它的应用图标。\n\n## 安全\n\n- agent 不能再修改本软件自己的程序、数据和设置，开着「完全访问」也一样；软件哪里不对，它会告诉你而不是自己去改。完全访问仍然可以修改脚本文件。\n\n## 对话\n\n- 子任务回来后脚本 agent 的总结不再被折叠起来看不到。\n- 修复提问卡片点不出来的问题；压缩对话时不再重复提示。\n\n\n## 下载\n\n- Windows x64（大多数电脑）：`MultiGameAssistant-Setup-2.3.0.exe`\n- Windows ARM64（骁龙等 ARM 处理器的电脑）：`MultiGameAssistant-Setup-2.3.0-arm64.exe`\n- 已经装了 dsh：在 dsh 的「Add plugin」里填 `dsh-multigameassistant`（npm 连不上时用插件包 `dsh-multigameassistant.tgz` 的链接；见 README「已经装了 dsh」）\n",
+    "assets": [
+      {
+        "name": "dsh-multigameassistant.tgz",
+        "size": 15079816,
+        "download_count": 4,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.3.0/dsh-multigameassistant.tgz"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.3.0-arm64.exe",
+        "size": 307113556,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.3.0/MultiGameAssistant-Setup-2.3.0-arm64.exe"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.3.0.exe",
+        "size": 323764912,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.3.0/MultiGameAssistant-Setup-2.3.0.exe"
+      }
+    ]
+  },
+  {
     "tag_name": "v2.2.3",
     "name": "MultiGameAssistant 2.2.3",
     "draft": false,
@@ -11,7 +40,7 @@
       {
         "name": "dsh-multigameassistant.tgz",
         "size": 15036144,
-        "download_count": 93,
+        "download_count": 97,
         "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.2.3/dsh-multigameassistant.tgz"
       },
       {
