@@ -1,5 +1,63 @@
 [
   {
+    "tag_name": "v2.3.2",
+    "name": "MultiGameAssistant 2.3.2",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-11-30T08:02:42Z",
+    "html_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/tag/v2.3.2",
+    "body": "## agent 改名\n\n- 助手改名为 MultiGameAssistant；游戏、脚本、编排、干预改名为游戏助手、脚本助手、编排助手、干预助手。界面、飞书和 QQ 里都用新名字。\n- 以前的名字照样认：记忆和以前的往来里写的「助手」「脚本」，交代任务、设定时任务、查往来时都还能找到对应的 agent。\n- agent 不再把事交给自己：自己这块的事自己做，要同时做几件就开子 agent。\n\n## 日报\n\n- 日报由游戏助手一次写完、直接发送，不再先交给子 agent、再回到游戏助手的对话里重新总结一遍，也不留下多余的对话。\n- 日报按游戏助手的「回复风格」写（它没有单独设置就用统一的）；在「设置 → 回复风格」里选中游戏助手时有提示。\n- 日报的卡片显示在游戏助手的对话里，和其他通知在 MultiGameAssistant 对话里的样子一样。以前发过的日报留在原处。\n\n## 流水线\n\n- 脚本在启动阶段就失败（例如启动游戏失败）、监控正在处理时，流水线会等处理结果再往下走，不再直接算这一步失败。\n- 流水线还在跑的时候，失败的一步被重新运行成功，会记在这一步上并算成功，整条流水线不再因为它算失败。\n\n## 模拟器\n\n- 模拟器开好后先连上 ADB 再启动游戏：修好了 MuMu 刚开机时报「device not found」、启动游戏失败的问题。真连不上时提示「连不上模拟器」，不再说成模拟器里没装游戏。\n\n## 脚本和游戏\n\n- agent 改写脚本包时，如果原来写着脚本自己会启动游戏、新的里丢了这一项，会被退回补上，免得软件在脚本之前再启动一次游戏。\n- 脚本自己会启动游戏时，运行日志里写明原因，说明这次不由软件启动。\n\n## 日常、周常\n\n- 游戏页的日常、周常改成紧凑的小方块：一行一项，名字完整显示，完成时间和日志原文放进悬停提示；日常和周常上下排在一张卡片里，各自显示完成数和重置倒计时。\n\n\n## 下载\n\n- Windows x64（大多数电脑）：`MultiGameAssistant-Setup-2.3.2.exe`\n- Windows ARM64（骁龙等 ARM 处理器的电脑）：`MultiGameAssistant-Setup-2.3.2-arm64.exe`\n- 已经装了 dsh：在 dsh 的「Add plugin」里填 `dsh-multigameassistant`（npm 连不上时用插件包 `dsh-multigameassistant.tgz` 的链接；见 README「已经装了 dsh」）\n",
+    "assets": [
+      {
+        "name": "dsh-multigameassistant.tgz",
+        "size": 15105609,
+        "download_count": 0,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.3.2/dsh-multigameassistant.tgz"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.3.2-arm64.exe",
+        "size": 307148888,
+        "download_count": 0,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.3.2/MultiGameAssistant-Setup-2.3.2-arm64.exe"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.3.2.exe",
+        "size": 323800797,
+        "download_count": 0,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.3.2/MultiGameAssistant-Setup-2.3.2.exe"
+      }
+    ]
+  },
+  {
+    "tag_name": "v2.3.1",
+    "name": "MultiGameAssistant 2.3.1",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-11-29T21:53:30Z",
+    "html_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/tag/v2.3.1",
+    "body": "## agent 分工\n\n- 交代任务时写清要什么、做到哪为止、怎样算做完，不再规定一步步怎么做；做事的 agent 交回结论和证据（运行编号、日志原文、改了什么），交代的一方看证据核对，不再自己重做一遍。\n- 装、删、更新脚本，改脚本包和脚本设置，改流水线和定时，存技能，加游戏或日常周常——这些会留下来的改动，先交给负责的 agent 决定，你没说过的会先问你。你在软件里点的任务、明确交代要改的，照常直接做。\n- 启动、停止你点名的脚本任务，开关游戏和模拟器这类一步就完的事，助手和各 agent 自己做，不再转一手。\n- 每个 agent 只带自己用得上的工具，按各自负责的事分派：流水线和定时交给「编排」，助手不再自己起草流水线。同样的对话用的模型额度明显少了。\n\n## 导出\n\n- 让助手导出某段时间的聊天记录和脚本运行日志，一次就写进你指定的文件夹；密码、验证码、密钥会遮盖，已经有东西的文件夹不会被覆盖。\n\n## 技能\n\n- 脚本自带的给 agent 的技能（例如三月七的）会自动放进技能库，只给这个脚本用；在「技能」页删掉的不会再放回。脚本说明让 agent 把技能复制到别的文件夹时，agent 会照做，放进本软件的技能库。\n- agent 只用本软件自己的技能，不再带上其他程序的（dsh 自带的文档、Office、沙箱修复技能）。\n- 给游戏存的技能，按游戏的 id、名字或别名都能对上。\n- 「技能」页的目录默认全部折叠，技能按脚本分组：先列脚本，再列游戏，「通用」最后。\n\n## 日常、周常\n\n- 日常周常改由 agent 添加：游戏页「日常 · 周常」的输入框换成「让 agent 添加」。脚本做的写进脚本包，跑完自动勾上；没有脚本做的才加成手动勾选的一项。\n\n## 优化脚本\n\n- 优化脚本、更新后检查脚本包时，文档说不清的地方 agent 可以打开脚本的设置界面截图对照；不跑会操作游戏的任务，也不改配置。\n\n\n## 下载\n\n- Windows x64（大多数电脑）：`MultiGameAssistant-Setup-2.3.1.exe`\n- Windows ARM64（骁龙等 ARM 处理器的电脑）：`MultiGameAssistant-Setup-2.3.1-arm64.exe`\n- 已经装了 dsh：在 dsh 的「Add plugin」里填 `dsh-multigameassistant`（npm 连不上时用插件包 `dsh-multigameassistant.tgz` 的链接；见 README「已经装了 dsh」）\n",
+    "assets": [
+      {
+        "name": "dsh-multigameassistant.tgz",
+        "size": 15101038,
+        "download_count": 3,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.3.1/dsh-multigameassistant.tgz"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.3.1-arm64.exe",
+        "size": 307143123,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.3.1/MultiGameAssistant-Setup-2.3.1-arm64.exe"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.3.1.exe",
+        "size": 323794974,
+        "download_count": 2,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.3.1/MultiGameAssistant-Setup-2.3.1.exe"
+      }
+    ]
+  },
+  {
     "tag_name": "v2.3.0",
     "name": "MultiGameAssistant 2.3.0",
     "draft": false,
