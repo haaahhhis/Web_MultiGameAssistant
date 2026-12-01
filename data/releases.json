@@ -11,19 +11,19 @@
       {
         "name": "dsh-multigameassistant.tgz",
         "size": 15105609,
-        "download_count": 0,
+        "download_count": 8,
         "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.3.2/dsh-multigameassistant.tgz"
       },
       {
         "name": "MultiGameAssistant-Setup-2.3.2-arm64.exe",
         "size": 307148888,
-        "download_count": 0,
+        "download_count": 1,
         "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.3.2/MultiGameAssistant-Setup-2.3.2-arm64.exe"
       },
       {
         "name": "MultiGameAssistant-Setup-2.3.2.exe",
         "size": 323800797,
-        "download_count": 0,
+        "download_count": 10,
         "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.3.2/MultiGameAssistant-Setup-2.3.2.exe"
       }
     ]
