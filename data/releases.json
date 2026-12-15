@@ -1,5 +1,63 @@
 [
   {
+    "tag_name": "v2.4.1",
+    "name": "MultiGameAssistant 2.4.1",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-15T08:19:18Z",
+    "html_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/tag/v2.4.1",
+    "body": "## 修复\n\n- agent 截不到后台桌面的画面：助手的子 agent 现在可以截后台桌面的图、查看后台桌面的状态，不再去运行后台桌面的助手程序而被拦下\n- 后台桌面刚登录的几秒里截图会等它画好（最多 10 秒），不再报「没有可截图的桌面」\n- 模型不能看图时，截图直接拒绝并说明要换能看图的模型；agent 不会再改用 PowerShell 之类的办法截图（那样截到的是你自己的屏幕）\n- 「把桌面截图发到聊天软件」写明截的是你自己的桌面，不是后台桌面\n\n\n## 下载\n\n- Windows x64（大多数电脑）：`MultiGameAssistant-Setup-2.4.1.exe`\n- Windows ARM64（骁龙等 ARM 处理器的电脑）：`MultiGameAssistant-Setup-2.4.1-arm64.exe`\n- 已经装了 dsh：在 dsh 的「Add plugin」里填 `dsh-multigameassistant`（npm 连不上时用插件包 `dsh-multigameassistant.tgz` 的链接；见 README「已经装了 dsh」）\n",
+    "assets": [
+      {
+        "name": "dsh-multigameassistant.tgz",
+        "size": 15218416,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.1/dsh-multigameassistant.tgz"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.4.1-arm64.exe",
+        "size": 308455239,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.1/MultiGameAssistant-Setup-2.4.1-arm64.exe"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.4.1.exe",
+        "size": 325106790,
+        "download_count": 2,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.1/MultiGameAssistant-Setup-2.4.1.exe"
+      }
+    ]
+  },
+  {
+    "tag_name": "v2.4.0",
+    "name": "MultiGameAssistant 2.4.0",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-15T04:58:36Z",
+    "html_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/tag/v2.4.0",
+    "body": "## 重大更新！现在游戏可以直接挂后台桌面上，再也不会抢鼠标了！\r\n各位记得叫agent更新一下自己的脚本包（虽然没更也能用）\r\n\r\n- 后台桌面：要操作桌面的脚本可以设成「在后台桌面运行」，脚本连同游戏在 Windows 的子会话里运行，不占用你的鼠标键盘，运行时可以照常用电脑。在「设置 → 后台桌面」里开启（只要一次管理员授权），保存 Windows 登录密码后可以一键自检\r\n- 没有设密码的 Windows 账户也能用后台桌面：在「登录密码」里点「这个账户没有密码」\r\n- 有脚本要在后台桌面运行时自动登录；流水线结束后默认注销后台桌面（流水线的结束设置「注销后台桌面」，可以关掉），里面还开着的游戏一起关掉\r\n- 脚本包可以写明能不能在后台桌面运行、游戏需要的分辨率，运行前自动调好分辨率；三月七小助手的脚本包已经写上（1920×1080）\r\n- agent 可以查看后台桌面、在里面打开和结束程序，也可以自己切换脚本的启动方式（在后台桌面还是你的桌面上运行、运行前由谁启动游戏）；「设置 → 权限」里新增「切换启动方式」，默认允许\r\n- agent 被拒绝后不再反复尝试：这一轮你拒绝过的确认不再弹出，一轮里被拒绝 3 次后停下来说明卡在哪；设成「不允许」的功能 agent 直接看不到\r\n- 新手教程加上后台桌面的设置步骤；跳过教程时提示以后可以在「设置 → 关于」里重新查看\r\n- 助手页上方的功能栏加上其他 agent 的功能按钮（运行、日报、脚本、技能、编排），点一下直接跳过去\r\n\r\n\r\n## 下载\r\n\r\n- Windows x64（大多数电脑）：`MultiGameAssistant-Setup-2.4.0.exe`\r\n- Windows ARM64（骁龙等 ARM 处理器的电脑）：`MultiGameAssistant-Setup-2.4.0-arm64.exe`\r\n- 已经装了 dsh：在 dsh 的「Add plugin」里填 `dsh-multigameassistant`（npm 连不上时用插件包 `dsh-multigameassistant.tgz` 的链接；见 README「已经装了 dsh」）\r\n",
+    "assets": [
+      {
+        "name": "dsh-multigameassistant.tgz",
+        "size": 15217831,
+        "download_count": 2,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.0/dsh-multigameassistant.tgz"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.4.0-arm64.exe",
+        "size": 308453645,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.0/MultiGameAssistant-Setup-2.4.0-arm64.exe"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.4.0.exe",
+        "size": 325105073,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.0/MultiGameAssistant-Setup-2.4.0.exe"
+      }
+    ]
+  },
+  {
     "tag_name": "v2.3.6",
     "name": "MultiGameAssistant 2.3.6",
     "draft": false,
@@ -11,7 +69,7 @@
       {
         "name": "dsh-multigameassistant.tgz",
         "size": 15147646,
-        "download_count": 41,
+        "download_count": 49,
         "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.3.6/dsh-multigameassistant.tgz"
       },
       {
@@ -23,7 +81,7 @@
       {
         "name": "MultiGameAssistant-Setup-2.3.6.exe",
         "size": 323847104,
-        "download_count": 19,
+        "download_count": 29,
         "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.3.6/MultiGameAssistant-Setup-2.3.6.exe"
       }
     ]
