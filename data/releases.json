@@ -1,5 +1,34 @@
 [
   {
+    "tag_name": "v2.4.2",
+    "name": "MultiGameAssistant 2.4.2",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-21T16:14:00Z",
+    "html_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/tag/v2.4.2",
+    "body": "## 新功能\n\n- 设置里新增「用量」页：从对话的轨迹统计每个 agent 在什么时候用了多少 token（子 agent 算在派它的 agent 头上），可看今天（按小时）、近 7 天、近 30 天（按天），有合计、按 agent 的柱状图和按 agent、按模型的表；按模型填每百万 token 的价格就能算出费用\n- 用哪个模型只看「设置 → 模型」：去掉输入框旁的模型选择按钮，每个 agent、它的子 agent 的思考强度也在那里设；对话加载时回到设置里给它的模型；备用模型只用在出错的那一轮，下一句先试回设置里的模型\n- 思考强度照 OpenAI 的 reasoning_effort 分成不思考、最少、低、中、高、很高六档：模型服务里点亮「思考」时按模型给出档位，每个模型可以逐档点亮或点灭；已经配好的模型下次启动时补上它该有的档位（只补一次）\n- 「设置 → 权限」分成两种模式：「标准」（原来的「每次确认」）照「按范围设置」来，每一项可设默认、允许、先问我、不允许，「运行命令、改文件」设成允许时命令不用沙箱；「完全访问」所有操作直接允许、不用沙箱，按范围的设置暂时不管用（页面上都显示「允许」且不能改），改回「标准」后照原来的设置。两种模式下 agent 都只能改你在「脚本」页开了临时修改授权的脚本文件（完全访问不再放开所有脚本），本软件自己的程序、数据和设置只能读\n- agent 在你的桌面上操作前先像 Win+D 一样清空桌面：这个对话第一次（或隔了 10 分钟以上）点击、按键、输入时先把其他窗口最小化，要操作的窗口留着；处理脚本异常时不清空，脚本的窗口保持原样\n- 左侧栏（游戏的活动界面也在这里列游戏）不再显示滚动条，鼠标滚轮照样能滚\n\n## 修复\n\n- QQ 机器人熄屏、电脑睡眠后断线不再一直连不上：心跳没有回应、电脑睡醒后都会马上重连并恢复会话；网络还没好时一直重试（最长一分钟一次），只有 AppID/AppSecret 不对、机器人被封这类重试也没用的才停；重连中的状态写明上次失败的原因\n- 对话里不再出现左右滚动条，过长的文字自动换行\n\n\n## 下载\n\n- Windows x64（大多数电脑）：`MultiGameAssistant-Setup-2.4.2.exe`\n- Windows ARM64（骁龙等 ARM 处理器的电脑）：`MultiGameAssistant-Setup-2.4.2-arm64.exe`\n- 已经装了 dsh：在 dsh 的「Add plugin」里填 `dsh-multigameassistant`（npm 连不上时用插件包 `dsh-multigameassistant.tgz` 的链接；见 README「已经装了 dsh」）\n",
+    "assets": [
+      {
+        "name": "dsh-multigameassistant.tgz",
+        "size": 15240621,
+        "download_count": 5,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.2/dsh-multigameassistant.tgz"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.4.2-arm64.exe",
+        "size": 308484354,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.2/MultiGameAssistant-Setup-2.4.2-arm64.exe"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.4.2.exe",
+        "size": 325136134,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.2/MultiGameAssistant-Setup-2.4.2.exe"
+      }
+    ]
+  },
+  {
     "tag_name": "v2.4.1",
     "name": "MultiGameAssistant 2.4.1",
     "draft": false,
