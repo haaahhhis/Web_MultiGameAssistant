@@ -1,5 +1,63 @@
 [
   {
+    "tag_name": "v2.4.4",
+    "name": "MultiGameAssistant 2.4.4",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-24T18:24:43Z",
+    "html_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/tag/v2.4.4",
+    "body": "## 修复\n\n- 装成 dsh 插件用、又装了 billion-context 这类自己压缩对话的插件时，多游戏助手的对话打不开。现在可以一起用，对话由那个插件压缩；「设置 → 对话压缩」里的自动压缩、低上下文模式和 `/压缩` 这时不起作用，设置页会写明\n- 子 agent 交上来的改动（比如写好的脚本包）在你或上级 agent 同意后保存失败时，不再丢掉：会留着并列出原因，排除后可以再试一次，也可以放弃，重启后也还在。以前版本里已经失败的要重新写一次\n\n\n## 下载\n\n- Windows x64（大多数电脑）：`MultiGameAssistant-Setup-2.4.4.exe`\n- Windows ARM64（骁龙等 ARM 处理器的电脑）：`MultiGameAssistant-Setup-2.4.4-arm64.exe`\n- 已经装了 dsh：在 dsh 的「Add plugin」里填 `dsh-multigameassistant`（npm 连不上时用插件包 `dsh-multigameassistant.tgz` 的链接；见 README「已经装了 dsh」）\n",
+    "assets": [
+      {
+        "name": "dsh-multigameassistant.tgz",
+        "size": 15443193,
+        "download_count": 5,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.4/dsh-multigameassistant.tgz"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.4.4-arm64.exe",
+        "size": 268419298,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.4/MultiGameAssistant-Setup-2.4.4-arm64.exe"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.4.4.exe",
+        "size": 284903983,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.4/MultiGameAssistant-Setup-2.4.4.exe"
+      }
+    ]
+  },
+  {
+    "tag_name": "v2.4.3",
+    "name": "MultiGameAssistant 2.4.3",
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-24T16:47:40Z",
+    "html_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/tag/v2.4.3",
+    "body": "## 新功能\n\n- agent 操作游戏窗口不再抢你的鼠标：对着一个窗口点击、拖动、滚动、按键、输入都在后台进行，不动你的鼠标，不切走你正在用的窗口，也不再先把别的窗口都最小化，窗口被挡住也可以。不少 3D 游戏只认真的鼠标键盘，agent 看到后台点了没反应，才会切到那个窗口、用你的鼠标键盘；想完全不占用，还是用「后台桌面」\n- 电脑操作（测试中）：启动器、安装程序、脚本的设置窗口这类只有点界面才能做的事，agent 可以直接做，包括你自己开着的 Chrome。它读窗口里的按钮和输入框，在后台点击、填写；只有滚动会短暂用到鼠标，粘贴会改掉剪贴板。每个对话里第一次操作某个程序前先问你，不同意就不会打开它；归「设置 → 权限 → 操作屏幕和模拟器」管\n- 适配 dsh 0.3.0-rc.5。装成 dsh 插件用的，从这个版本起需要 dsh 0.3.0-rc.5 以上\n- 「设置 → 关于」新增「导出报错日志」：一键把报错和服务日志的最后一段存成一个文本文件，方便反馈问题。Key、令牌和路径里的用户名会去掉，不含对话内容，也不会自动发给任何人\n- 新增「设置 → 测试版功能」，里面的功能还不成熟，默认都关着，打开后马上生效：\n  - 实时操作：agent 把一个游戏窗口交给能看视频或图片的模型，它看着连续的画面自己操作，做完或做不了就交回来\n  - 实时模式：你直接说话，模型听着、看着游戏窗口，自己操作并回答；要用自己就能听声音、看视频的模型\n\n## 修复\n\n- 备用模型答完那一轮以后没有换回原来的模型，要等对话重新加载才换回来\n- 在较旧的浏览器（Chromium 97 之前）里打开对话出现「界面出错了」\n- agent 用某些参数运行过命令后，开着「命令」侧栏的对话每次打开都崩溃；子任务结束的通知里有空项时对话崩溃\n- 子 agent 要你批准时，问题会出现在开它的那个对话里，以前直接被拒绝\n- 用真的鼠标键盘操作时，有的游戏会漏掉点击和按键\n\n\n## 下载\n\n- Windows x64（大多数电脑）：`MultiGameAssistant-Setup-2.4.3.exe`\n- Windows ARM64（骁龙等 ARM 处理器的电脑）：`MultiGameAssistant-Setup-2.4.3-arm64.exe`\n- 已经装了 dsh：在 dsh 的「Add plugin」里填 `dsh-multigameassistant`（npm 连不上时用插件包 `dsh-multigameassistant.tgz` 的链接；见 README「已经装了 dsh」）\n",
+    "assets": [
+      {
+        "name": "dsh-multigameassistant.tgz",
+        "size": 15441641,
+        "download_count": 4,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.3/dsh-multigameassistant.tgz"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.4.3-arm64.exe",
+        "size": 268416956,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.3/MultiGameAssistant-Setup-2.4.3-arm64.exe"
+      },
+      {
+        "name": "MultiGameAssistant-Setup-2.4.3.exe",
+        "size": 284901607,
+        "download_count": 1,
+        "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.3/MultiGameAssistant-Setup-2.4.3.exe"
+      }
+    ]
+  },
+  {
     "tag_name": "v2.4.2",
     "name": "MultiGameAssistant 2.4.2",
     "draft": false,
@@ -11,7 +69,7 @@
       {
         "name": "dsh-multigameassistant.tgz",
         "size": 15240621,
-        "download_count": 25,
+        "download_count": 27,
         "browser_download_url": "https://github.com/haaahhhis/MultiGameAssistant/releases/download/v2.4.2/dsh-multigameassistant.tgz"
       },
       {
