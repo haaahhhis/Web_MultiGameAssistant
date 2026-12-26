@@ -35,12 +35,12 @@ function incident(resolved: boolean) {
 const scenes: Step[][] = [
   [go('#/p/scripts'), wait(700), click('导入本地项目'), focus('#import-path'), type('#import-path', 'D:\\Scripts\\M9A'),
     type('#import-name', 'M9A'), click('导入'), wait(900), click('让 AI 总结'), wait(3000),
-    // 三月七小助手 has run clean 5 times: the 优化脚本 offer, handed to the 脚本 agent
-    click('.script-row:nth-of-type(3)'), wait(900), focus('.pack-review'), wait(2600), click('.pack-review .primary'), wait(3000)],
+    // 三月七小助手 goes to the background desktop; it has run clean 5 times: the 优化脚本 offer, handed to 脚本助手
+    click('.script-row:nth-of-type(3)'), wait(900), click('在后台桌面运行（不占用鼠标键盘）'), wait(2400), focus('.pack-review'), wait(2600), click('.pack-review .primary'), wait(3000)],
   [go('#/p/pipelines/morning-daily'), wait(1100), focus('.pipeline-editor'), click('定时与失败'), wait(2200), click('检查'), wait(1600), click('运行'), wait(700),
     effect(() => runPhase({ emu: nodeRun('running'), clear: nodeRun('running'), farm: nodeRun('waiting', '等待桌面资源') })), wait(2000),
-    effect(() => runPhase({ emu: nodeRun('succeeded'), clear: nodeRun('waiting', '被活动公告挡住，交给干预处理'), farm: nodeRun('waiting', '等清体力的问题处理完') })), wait(2400),
-    effect(() => runPhase({ clear: nodeRun('running', '干预关掉了公告，重试', 2) })), wait(1800),
+    effect(() => runPhase({ emu: nodeRun('succeeded'), clear: nodeRun('waiting', '被活动公告挡住，交给干预助手处理'), farm: nodeRun('waiting', '等清体力的问题处理完') })), wait(2400),
+    effect(() => runPhase({ clear: nodeRun('running', '干预助手关掉了公告，重试', 2) })), wait(1800),
     effect(() => runPhase({ clear: nodeRun('succeeded', undefined, 2), farm: nodeRun('running') })), wait(1800),
     effect(() => runPhase({ farm: nodeRun('succeeded'), done: nodeRun('succeeded') }, 'succeeded')), click('运行记录'), wait(2400),
     // every agent's timed work, the pipelines on a timetable and the daily report sit on the one 定时 page
@@ -48,11 +48,13 @@ const scenes: Step[][] = [
   [go('#/p/runs'), wait(1000), effect(() => incident(false)), focus('.incident-title'), wait(2400), click('.incident-title'), wait(2400),
     effect(() => incident(true)), wait(2400), click('监控设置'), focus('.stall-list'), wait(3400)],
   // games sit in the rail on the games page: each one's button title starts with its name
-  [go('#/p/games/farecho'), click('刷新全部'), wait(900), focus('.version-hero'), wait(2600), focus('.game-events', 1.15), wait(2200), focus('.status-card'), wait(2200),
+  [go('#/p/games/farecho'), click('刷新全部'), wait(900), focus('.version-hero'), wait(2600), focus('.routines', 1.15), wait(2600), focus('.game-events', 1.15), wait(2200), focus('.status-card'), wait(2200),
     click('.rail-game[title^="明日方舟：终末地："]'), focus('.version-hero'), wait(3000),
     click('.rail-game[title^="崩坏：星穹铁道："]'), focus('.version-hero'), wait(3000)],
   [go('#/chat'), wait(1400), focus('.delegation', 1.15), wait(2200), click('.delegation .exchange-line'), wait(3200),
-    go('#/p/skills'), wait(1200), focus('.main', 1), wait(2600), click('技能库'), wait(1200), focus('.main', 1), wait(3000)],
+    go('#/settings/usage'), wait(900), focus('.usage-chart-card', 1.1), wait(3000),
+    // folders start folded: a link to a skill opens its own, the 技能库 opens on its first game
+    go('#/p/skills/close-event-notice'), wait(1200), focus('.main', 1), wait(2600), click('技能库'), wait(1000), click('.skills-fold'), focus('.main', 1), wait(3000)],
   [go('#/settings/feishu'), wait(1200), click('重新检查'), wait(4200), click('QQ 机器人'), wait(900), click('重新检查'), wait(4200)],
 ];
 const duration = (s: Step) => s.kind === 'wait' ? s.ms : s.kind === 'type' ? 750 + s.text.length * 60 : s.kind === 'effect' || s.kind === 'focus' ? 0 : 900;
@@ -139,6 +141,7 @@ async function play(index: number, fraction = 0) {
   location.hash = '#/chat';
   try {
     await sleep(100); clock.assert(generation);
+    sessionStorage.removeItem('adg:skills:open'); // folders a former play opened
     const first = scenes[index][0];
     if (first.kind === 'go') location.hash = first.hash;
     for (const step of scenes[index]) await execute(step, generation, clock.time < target * total);

@@ -12,8 +12,11 @@ const base = process.env.DEMO_SITE_BASE ?? 'http://127.0.0.1:8080/';
 const browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }), headless: true, args: ['--no-sandbox', '--no-proxy-server'] });
 const shots = process.env.DEMO_SHOTS;
 if (shots) await fs.mkdir(shots, { recursive: true });
+/* DEMO_ONLY=scene-0,scene-3 runs just those, so the gate can be split over a few processes */
+const only = process.env.DEMO_ONLY?.split(',');
 let passed = 0, failed = 0;
 async function check(name, run) {
+  if (only && !only.includes(name)) return;
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];
   // Releases are outside the feature demo; keep the test independent of GitHub rate limits.

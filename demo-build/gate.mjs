@@ -19,25 +19,33 @@ const req = createRequire(process.env.PW_REQUIRE ?? path.resolve(here, '..', 'pa
 const { chromium } = req('playwright-core');
 
 const b = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }), headless: true, args: ['--no-proxy-server', '--no-sandbox'] });
-let fails = 0;
-for (const u of gate.urls) {
+/* Each page stays open 3 s so late errors show; its text gets up to 15 s to arrive. Four pages at a time. */
+async function check(u) {
   const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
   const errs = [];
   p.on('console', m => { const t = m.text(); if (m.type() === 'error' || t.includes('[validate]') || t.includes('unknown method')) errs.push(t.slice(0, 140)); });
   p.on('pageerror', e => errs.push('PAGEERROR: ' + e.message.slice(0, 140)));
   p.on('requestfailed', r => errs.push('REQFAIL: ' + r.url().slice(0, 90)));
   await p.goto(gate.base + u.hash, { waitUntil: 'load' });
-  await wait(3000);
+  const settled = wait(3000);
+  /* rows and folders a visitor opens by hand (skill folders start folded) */
+  for (const target of u.click ?? []) await p.locator(target).first().click({ timeout: 15000 }).catch(() => errs.push('CLICK: ' + target));
+  const must = [...(u.rail ?? gate.rail), ...(u.must || [])];
+  await p.waitForFunction(all => all.every(m => document.body.innerText.includes(m)), must, { timeout: 15000 }).catch(() => {});
+  await settled;
   const text = await p.evaluate(() => document.body.innerText);
-  const missing = [...(u.rail ?? gate.rail), ...(u.must || [])].filter(m => !text.includes(m));
+  const missing = must.filter(m => !text.includes(m));
   const banned = gate.banned.filter(m => text.includes(m));
   const shot = shotsDir ? path.join(shotsDir, `s2-${u.name}.png`) : null;
   if (shot) await p.screenshot({ path: shot });
   const ok = missing.length === 0 && banned.length === 0 && errs.length === 0;
-  if (!ok) fails++;
   console.log(`${ok ? 'PASS' : 'FAIL'} ${u.hash}${missing.length ? ' missing=[' + missing.join(',') + ']' : ''}${banned.length ? ' banned=[' + banned.join(',') + ']' : ''}${errs.length ? ' errs=' + errs.length + ' [' + errs.slice(0, 3).join(' | ') + ']' : ''}`);
   await p.close();
+  return ok;
 }
+const queue = [...gate.urls];
+let fails = 0;
+await Promise.all(Array.from({ length: 4 }, async () => { for (let u; (u = queue.shift());) if (!await check(u)) fails++; }));
 await b.close();
 console.log(`GATE: ${gate.urls.length - fails}/${gate.urls.length} passed`);
 process.exit(fails ? 1 : 0);

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": 1795080959933,
+  "fetchedAt": 1798292735754,
   "games": [
     {
       "id": "startrail",
@@ -21,19 +21,19 @@
         }
       ],
       "version": {
-        "name": "4.7",
-        "title": "此刻，将群星付之一笑",
-        "startsAt": 1794366000000,
-        "endsAt": 1797976800000,
-        "cover": "https://i0.hdslb.com/bfs/new_dyn/51ed4397657edcd7e2f23c0cd92bf5cb1340190821.jpg",
+        "name": "4.8",
+        "title": "来自胶卷的旅客",
+        "startsAt": 1797994800000,
+        "endsAt": 1801432800000,
+        "cover": "https://fastcdn.hoyoverse.com/content-v2/hkrpg/168353/f88f1bb985cf064ef0b51bf1b2d76298_3594438831678911563.jpg",
         "source": "sra",
-        "at": 1795080959933
+        "at": 1798292735754
       },
-      "art": "https://i0.hdslb.com/bfs/new_dyn/51ed4397657edcd7e2f23c0cd92bf5cb1340190821.jpg",
+      "art": "https://fastcdn.hoyoverse.com/content-v2/hkrpg/168353/f88f1bb985cf064ef0b51bf1b2d76298_3594438831678911563.jpg",
       "refreshed": {
-        "at": 1795080959933,
+        "at": 1798292735754,
         "ok": true,
-        "count": 10
+        "count": 12
       },
       "pools": []
     },
@@ -57,19 +57,19 @@
         }
       ],
       "version": {
-        "name": "2026-11",
-        "title": "2026感谢庆典",
-        "startsAt": 1793505600000,
-        "endsAt": 1795291199000,
-        "cover": "https://web.hycdn.cn/upload/image/20261027/5254c742beaed7e402455815718d4880.JPG",
+        "name": "2026-12-16",
+        "title": "未许之地 限时复刻",
+        "startsAt": 1797364800000,
+        "endsAt": 1798574399000,
+        "cover": "https://web.hycdn.cn/upload/image/20261207/400f5f0fd548ffd6d5f8b86753c4c9d5.jpg",
         "source": "sra",
-        "at": 1795080959933
+        "at": 1798292735754
       },
-      "art": "https://web.hycdn.cn/upload/image/20261027/5254c742beaed7e402455815718d4880.JPG",
+      "art": "https://web.hycdn.cn/upload/image/20261207/400f5f0fd548ffd6d5f8b86753c4c9d5.jpg",
       "refreshed": {
-        "at": 1795080959933,
+        "at": 1798292735754,
         "ok": true,
-        "count": 4
+        "count": 2
       },
       "pools": []
     },
@@ -93,101 +93,24 @@
         }
       ],
       "version": {
-        "name": "1.6",
-        "title": "丹青渡",
-        "startsAt": 1792036800000,
-        "endsAt": 1795644000000,
-        "cover": "https://web.hycdn.cn/upload/image/20261014/36c2e3fbd1f70b9a3402167ac404ea96.jpg",
+        "name": "1.7",
+        "title": "穿越甚大蘑境与你相逢",
+        "startsAt": 1795561200000,
+        "endsAt": 1799272799000,
+        "cover": "https://web.hycdn.cn/upload/image/20261124/818bac8b584d3949f589963dba7b635b.jpg",
         "source": "sra",
-        "at": 1795080959933
+        "at": 1798292735754
       },
-      "art": "https://web.hycdn.cn/upload/image/20261014/36c2e3fbd1f70b9a3402167ac404ea96.jpg",
+      "art": "https://web.hycdn.cn/upload/image/20261124/818bac8b584d3949f589963dba7b635b.jpg",
       "refreshed": {
-        "at": 1795080959933,
+        "at": 1798292735754,
         "ok": true,
-        "count": 6
+        "count": 7
       },
       "pools": []
     }
   ],
   "activities": [
-    {
-      "id": "startrail/开场好礼先抱走",
-      "game": "startrail",
-      "name": "开场好礼先抱走",
-      "startsAt": 1794366000000,
-      "endsAt": 1797976799000,
-      "description": "好戏开场！阿哈带来了一大批好礼：「奇缘星幕」可在黄泉、丹恒•饮月、景元中任选其一获得「奇缘星魂」；「魔术请柬」可任选其一获得角色及直升60级养成材料；「千星旅伴」登录免费领取旅伴金灵*1；「阿哈觉得你需要」累计签到可获取星轨专票*20；还可领取开拓穿搭-服装「黄紫风尚」、头饰「『欢愉』代理人」及自定义遗器道具「归寂的馈赠」。参与条件：开拓等级≥4级。",
-      "todo": [],
-      "done": [],
-      "site": {
-        "source": "sra",
-        "name": "SRA 公共 API",
-        "at": 1795080959933
-      }
-    },
-    {
-      "id": "startrail/剧场版绒绒号：欢闹厨房",
-      "game": "startrail",
-      "name": "剧场版绒绒号：欢闹厨房",
-      "startsAt": 1794366000000,
-      "endsAt": 1797969599000,
-      "description": "让《苍天航路绒绒号》烂尾？抱歉，最富责任心的伟大漫画家「模糊二维马」非但做不到，还要画出个美食剧场版！她给你留下了一笔亟待继承的遗产，想要得到它，就得先完成这篇旷世奇作，不过，「画」漫画可没有你想象中那么简单……参与条件：开拓等级≥21级。",
-      "todo": [],
-      "done": [],
-      "site": {
-        "source": "sra",
-        "name": "SRA 公共 API",
-        "at": 1795080959933
-      }
-    },
-    {
-      "id": "startrail/星际和平盛典：成名之路",
-      "game": "startrail",
-      "name": "星际和平盛典：成名之路",
-      "startsAt": 1794366000000,
-      "endsAt": 1797969599000,
-      "description": "想成为万众瞩目的秀场新星吗？登上舞台，击败强敌，用你的出色表现赢得欢呼与掌声吧！参与条件：开拓等级≥21级。",
-      "todo": [],
-      "done": [],
-      "site": {
-        "source": "sra",
-        "name": "SRA 公共 API",
-        "at": 1795080959933
-      }
-    },
-    {
-      "id": "startrail/奇库寻遗",
-      "game": "startrail",
-      "name": "奇库寻遗",
-      "startsAt": 1794366000000,
-      "endsAt": 1797969599000,
-      "cover": "https://i0.hdslb.com/bfs/new_dyn/a559fdebf0d3f0ba1eff611eca5870331340190821.jpg",
-      "description": "黑塔空间站的一间神秘收藏库向你敞开了大门，里面有无数装满奇妙物件的宝箱，只要搞到专用的权限卡，就可以……参与条件：开拓等级≥21级。",
-      "todo": [],
-      "done": [],
-      "site": {
-        "source": "sra",
-        "name": "SRA 公共 API",
-        "at": 1795080959933
-      }
-    },
-    {
-      "id": "startrail/异相仲裁•隐藏关卡",
-      "game": "startrail",
-      "name": "异相仲裁•隐藏关卡",
-      "startsAt": 1794366000000,
-      "endsAt": 1797976799000,
-      "cover": "https://i0.hdslb.com/bfs/new_dyn/0869ac215b041b4bbab8197c9c44cef71340190821.jpg",
-      "description": "高难挑战玩法，可获取孤星明尘、干涉密钥、自塑尘脂及限时头像框奖励。",
-      "todo": [],
-      "done": [],
-      "site": {
-        "source": "sra",
-        "name": "SRA 公共 API",
-        "at": 1795080959933
-      }
-    },
     {
       "id": "startrail/末日幻影•领航冥茫",
       "game": "startrail",
@@ -201,23 +124,7 @@
       "site": {
         "source": "sra",
         "name": "SRA 公共 API",
-        "at": 1795080959933
-      }
-    },
-    {
-      "id": "startrail/虚构叙事•取象为文",
-      "game": "startrail",
-      "name": "虚构叙事•取象为文",
-      "startsAt": 1792353600000,
-      "endsAt": 1795982399000,
-      "cover": "https://i0.hdslb.com/bfs/new_dyn/13e21e998566cef8e41f4ae287c17fc11340190821.jpg",
-      "description": "我方目标为敌方目标施加负面效果时，使我方额外累积1点「战意值」，该效果每个敌方目标最多触发10次。",
-      "todo": [],
-      "done": [],
-      "site": {
-        "source": "sra",
-        "name": "SRA 公共 API",
-        "at": 1795080959933
+        "at": 1798292735754
       }
     },
     {
@@ -233,22 +140,7 @@
       "site": {
         "source": "sra",
         "name": "SRA 公共 API",
-        "at": 1795080959933
-      }
-    },
-    {
-      "id": "startrail/混沌回忆•物竞天择",
-      "game": "startrail",
-      "name": "混沌回忆•物竞天择",
-      "startsAt": 1793563200000,
-      "endsAt": 1797191999000,
-      "description": "我方目标施放终结技时获得5个笑点。每个轮开始时，使阿哈立即获得一个固定计入20笑点的额外回合，该回合不消耗笑点。",
-      "todo": [],
-      "done": [],
-      "site": {
-        "source": "sra",
-        "name": "SRA 公共 API",
-        "at": 1795080959933
+        "at": 1798292735754
       }
     },
     {
@@ -263,168 +155,297 @@
       "site": {
         "source": "sra",
         "name": "SRA 公共 API",
-        "at": 1795080959933
+        "at": 1798292735754
       }
     },
     {
-      "id": "farecho/「冻土与火种」网页活动",
-      "game": "farecho",
-      "name": "「冻土与火种」网页活动",
-      "startsAt": 1792843200000,
-      "endsAt": 1795463999000,
-      "description": "《冻土与火种》网页活动现已开启，参与活动有机会获取精美实物奖励。活动链接：https://hgto.cc/n/wA198M?source_from=official",
+      "id": "startrail/交错的旋律",
+      "game": "startrail",
+      "name": "交错的旋律",
+      "startsAt": 1797994800000,
+      "endsAt": 1808690400000,
+      "description": "活动期间，开拓者登录游戏，即可免费领取联动限定5星角色「耀嘉音（同谐•量子）」*1及其直升60级的养成材料补给。",
       "todo": [],
       "done": [],
       "site": {
         "source": "sra",
         "name": "SRA 公共 API",
-        "at": 1795080959933
+        "at": 1798292735754
       }
     },
     {
-      "id": "farecho/SideStory「时间啊，向前！」限时活动",
-      "game": "farecho",
-      "name": "SideStory「时间啊，向前！」限时活动",
-      "startsAt": 1793505600000,
-      "endsAt": 1795291199000,
-      "cover": "https://web.hycdn.cn/upload/image/20261027/5254c742beaed7e402455815718d4880.JPG",
-      "description": "2026感谢庆典SideStory，活动关卡分段式开启（11-01 12:00 残照终尽 / 11-08 16:00 长冬初青 / 11-15 16:00 世纪之春），通关主线1-10解锁，可通过活动关卡作战、战时新闻委员会、活动任务及活动商店兑换获取奖励。",
+      "id": "startrail/巡星之礼",
+      "game": "startrail",
+      "name": "巡星之礼",
+      "startsAt": 1797994800000,
+      "endsAt": 1801339199000,
+      "description": "活动期间，每日登录游戏即可获得签到奖励。完成7日签到累计可领取星轨专票*10及联动随宠「伊埃斯」！",
       "todo": [],
       "done": [],
       "site": {
         "source": "sra",
         "name": "SRA 公共 API",
-        "at": 1795080959933
+        "at": 1798292735754
       }
     },
     {
-      "id": "farecho/「卫戍协议·规程·序列I」",
-      "game": "farecho",
-      "name": "「卫戍协议·规程·序列I」",
-      "startsAt": 1794124800000,
-      "endsAt": 1796155199000,
-      "description": "卫戍协议将以赛季化活动形式常驻终端，赛季包含开放期、修订期与终止期，参与活动获取「卫戍认证」兑换【功勋兑换处】奖励；开放期内将进行一次内容更新并扩充奖励。11-08 16:00-17:00 停机维护后开启。赛季结束时间待后续官方公告，此处暂按配套卫戍寻访结束时间（12-02 03:59）估算。",
+      "id": "startrail/「嗯呢」乐园交响！",
+      "game": "startrail",
+      "name": "「嗯呢」乐园交响！",
+      "startsAt": 1797994800000,
+      "endsAt": 1801425599000,
+      "description": "接受耀嘉音的委托，指挥邦布们对抗失控的尘灵，并找回走散的朋友吧！",
       "todo": [],
       "done": [],
       "site": {
         "source": "sra",
         "name": "SRA 公共 API",
-        "at": 1795080959933
+        "at": 1798292735754
       }
     },
     {
-      "id": "farecho/2026感谢庆典·补给签到",
-      "game": "farecho",
-      "name": "2026感谢庆典·补给签到",
-      "startsAt": 1794427200000,
-      "endsAt": 1795291199000,
-      "description": "活动期间累计活动签到7日可获得中坚寻访凭证、2026感谢庆典物资补给等奖励。",
+      "id": "startrail/异相仲裁•喜笑与悲泣",
+      "game": "startrail",
+      "name": "异相仲裁•喜笑与悲泣",
+      "startsAt": 1797994800000,
+      "endsAt": 1801432799000,
+      "cover": "https://i0.hdslb.com/bfs/new_dyn/0869ac215b041b4bbab8197c9c44cef71340190821.jpg",
+      "description": "「异相仲裁」高难挑战玩法将随版本更新，可获取孤星明尘、干涉密钥、自塑尘脂及限时头像框奖励。本期主题：「异相仲裁•喜笑与悲泣」。",
       "todo": [],
       "done": [],
       "site": {
         "source": "sra",
         "name": "SRA 公共 API",
-        "at": 1795080959933
+        "at": 1798292735754
       }
     },
     {
-      "id": "frostland/「烟火生缘」趣味活动",
+      "id": "startrail/末日幻影•兵锋仙客",
+      "game": "startrail",
+      "name": "末日幻影•兵锋仙客",
+      "startsAt": 1798401600000,
+      "endsAt": 1802030399000,
+      "cover": "https://i0.hdslb.com/bfs/article/839c3f2ba8ffc2b63b4cd209f8f989041340190821.jpg",
+      "description": "拥有【坚防守备】的敌方目标被弱点击破时，使我方全体目标解除控制状态并行动提前。敌方全体目标受到的普攻伤害提高25%，欢愉伤害提高15%。",
+      "todo": [],
+      "done": [],
+      "site": {
+        "source": "sra",
+        "name": "SRA 公共 API",
+        "at": 1798292735754
+      }
+    },
+    {
+      "id": "startrail/虚构叙事•添笔生境",
+      "game": "startrail",
+      "name": "虚构叙事•添笔生境",
+      "startsAt": 1799611200000,
+      "endsAt": 1803239999000,
+      "cover": "https://i0.hdslb.com/bfs/new_dyn/13e21e998566cef8e41f4ae287c17fc11340190821.jpg",
+      "description": "我方施放普攻或终结技攻击敌方目标后，每击中1个敌方目标，使我方额外积累3点「战意值」。",
+      "todo": [],
+      "done": [],
+      "site": {
+        "source": "sra",
+        "name": "SRA 公共 API",
+        "at": 1798292735754
+      }
+    },
+    {
+      "id": "startrail/收容，从骰开始",
+      "game": "startrail",
+      "name": "收容，从骰开始",
+      "startsAt": 1799812800000,
+      "endsAt": 1801425599000,
+      "description": "异容所的诸多物品不翼而飞，罪魁祸首竟是个看似平常的纸箱？依靠你的精湛骰技，完成收容委托吧！",
+      "todo": [],
+      "done": [],
+      "site": {
+        "source": "sra",
+        "name": "SRA 公共 API",
+        "at": 1798292735754
+      }
+    },
+    {
+      "id": "startrail/整装待发",
+      "game": "startrail",
+      "name": "整装待发",
+      "startsAt": 1800448200000,
+      "endsAt": 1801425599000,
+      "description": "通往新世界的大门徐徐开启…限时挑战指定关卡，提前获取5.0版本的部分遗器与角色养成材料，整装迎接前路的挑战。每日还可额外领取开拓力*120！",
+      "todo": [],
+      "done": [],
+      "site": {
+        "source": "sra",
+        "name": "SRA 公共 API",
+        "at": 1798292735754
+      }
+    },
+    {
+      "id": "startrail/混沌回忆•往生莲华",
+      "game": "startrail",
+      "name": "混沌回忆•往生莲华",
+      "startsAt": 1800820800000,
+      "endsAt": 1804449599000,
+      "description": "敌方目标的弱点被击破时，为【记忆紊流】增加1段攻击段数，若目标是精英级别及以上的目标，则额外增加1段攻击段数，最多叠加15段。每个轮开始时，【记忆紊流】的每段攻击对随机敌方目标造成1次固定数值的伤害。",
+      "todo": [],
+      "done": [],
+      "site": {
+        "source": "sra",
+        "name": "SRA 公共 API",
+        "at": 1798292735754
+      }
+    },
+    {
+      "id": "farecho/SideStory「未许之地」限时复刻",
+      "game": "farecho",
+      "name": "SideStory「未许之地」限时复刻",
+      "startsAt": 1797364800000,
+      "endsAt": 1798574399000,
+      "cover": "https://web.hycdn.cn/upload/image/20261207/400f5f0fd548ffd6d5f8b86753c4c9d5.jpg",
+      "description": "轻量化复刻，通关主线1-10解锁。活动关卡「天空生活展会」&「逃离哥伦比亚」于12月16日 04:00 - 12月26日 03:59开放，玩家可通过活动关卡作战、【浮空舱检修单】及活动商店【平流层售楼处】（开放至12月30日 03:59）获取活动干员天空盒、家具与养成素材等奖励。活动结束后关卡于12月30日 04:00常驻至【曲谱】。",
+      "kind": "SideStory",
+      "todo": [],
+      "done": [],
+      "site": {
+        "source": "sra",
+        "name": "SRA 公共 API",
+        "at": 1798292735754
+      }
+    },
+    {
+      "id": "farecho/跨年纪念限时签到活动",
+      "game": "farecho",
+      "name": "跨年纪念限时签到活动",
+      "startsAt": 1798574400000,
+      "endsAt": 1799438399000,
+      "cover": "https://web.hycdn.cn/upload/image/20261218/a934683c7686100722113704bbc466fe.jpg",
+      "description": "活动期间内，玩家累计签到7日可获得纪念家具【“欢庆时分”气球】、应急理智浓缩液、合成玉、模组数据块等活动奖励。",
+      "kind": "签到活动",
+      "todo": [],
+      "done": [],
+      "site": {
+        "source": "sra",
+        "name": "SRA 公共 API",
+        "at": 1798292735754
+      }
+    },
+    {
+      "id": "frostland/蜜饼是我的祈愿",
       "game": "frostland",
-      "name": "「烟火生缘」趣味活动",
-      "startsAt": 1792036800000,
-      "endsAt": 1795643999000,
-      "cover": "https://web.hycdn.cn/upload/image/20261014/36c2e3fbd1f70b9a3402167ac404ea96.jpg",
-      "description": "前往「武陵」地区的「祀的画」区域，经营「缘缘庄客栈」，完成相应的经营任务，提升经营里程，即可领取【嵌晶玉】×1000、【存续的痕迹】等奖励。",
-      "kind": "趣味活动",
-      "todo": [],
-      "done": [],
-      "site": {
-        "source": "sra",
-        "name": "SRA 公共 API",
-        "at": 1795080959933
-      }
-    },
-    {
-      "id": "frostland/「归野」叙事活动",
-      "game": "frostland",
-      "name": "「归野」叙事活动",
-      "startsAt": 1793851200000,
-      "endsAt": 1795643999000,
-      "cover": "https://web.hycdn.cn/upload/image/20261014/36c2e3fbd1f70b9a3402167ac404ea96.jpg",
-      "description": "完成支线任务「归野」，可获得【嵌晶玉】×600、【初级认知载体】等奖励。",
+      "name": "蜜饼是我的祈愿",
+      "startsAt": 1795561200000,
+      "endsAt": 1799272799000,
+      "cover": "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/activity/bg_activity_tab_char_guide_sweetpie.png",
+      "description": "武陵市民近来被古怪的幻觉困扰。决定亲自调查的你，会收获什么奇妙的际遇呢……",
       "kind": "叙事活动",
       "todo": [],
       "done": [],
       "site": {
         "source": "sra",
         "name": "SRA 公共 API",
-        "at": 1795080959933
+        "at": 1798292735754
       }
     },
     {
-      "id": "frostland/「星河共我」签到活动",
+      "id": "frostland/阵列建设：旧伤弥合",
       "game": "frostland",
-      "name": "「星河共我」签到活动",
-      "startsAt": 1793851200000,
-      "endsAt": 1795643999000,
-      "cover": "https://web.hycdn.cn/upload/image/20261014/36c2e3fbd1f70b9a3402167ac404ea96.jpg",
-      "description": "累计签到7日，即可获得【星河共我寻访凭证】×5等奖励。",
-      "kind": "限时签到",
+      "name": "阵列建设：旧伤弥合",
+      "startsAt": 1795561200000,
+      "endsAt": 1799272799000,
+      "cover": "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/activity/bg_activity_tab_wonder_build.png",
+      "description": "该常驻玩法包含限时建设任务，任务过期后将无法参与，玩法仍可继续体验。\n\n北部禁区尚有大量分支裂隙带，解决这些隐患，让我们得以重归旧家园。",
+      "kind": "建设活动",
       "todo": [],
       "done": [],
       "site": {
         "source": "sra",
         "name": "SRA 公共 API",
-        "at": 1795080959933
+        "at": 1798292735754
       }
     },
     {
-      "id": "frostland/「危机合约 浸蓝测试作战」挑战活动",
+      "id": "frostland/“幸运萝卜”的妙趣游乐",
       "game": "frostland",
-      "name": "「危机合约 浸蓝测试作战」挑战活动",
-      "startsAt": 1793851200000,
-      "endsAt": 1795643999000,
-      "cover": "https://web.hycdn.cn/upload/image/20261014/36c2e3fbd1f70b9a3402167ac404ea96.jpg",
-      "description": "活动期间，通过自由选择指标组合完成战斗挑战，达成活动任务目标可获得【头像·白刃的奖章】【头像框·危机响应】及【晶化硬币·浸蓝】奖励。消耗【晶化硬币·浸蓝】可在「机密圣所」中兑换【嵌晶玉】×2000、【贴纸·除危记号】【高阶培养自选箱Ⅱ】等丰富奖励。",
-      "kind": "挑战活动",
+      "name": "“幸运萝卜”的妙趣游乐",
+      "startsAt": 1797393600000,
+      "endsAt": 1799272799000,
+      "description": "当我们的“幸运萝卜”走南闯北后，塞什卡的巫术玩具、菈梵朵玛的奇妙竞技……这些好东西都被这位负责任的干员揉成了一个团，就等您来玩啦！",
+      "kind": "趣味活动",
       "todo": [],
       "done": [],
       "site": {
         "source": "sra",
         "name": "SRA 公共 API",
-        "at": 1795080959933
+        "at": 1798292735754
       }
     },
     {
-      "id": "frostland/「狂热赛季」（战争回响）",
+      "id": "frostland/行军者的报到",
       "game": "frostland",
-      "name": "「狂热赛季」（战争回响）",
-      "startsAt": 1793851200000,
-      "endsAt": 1795643999000,
-      "description": "全新赛季「狂热赛季」开放，该赛季分为3个轮换周期，每个轮换周期包含3个关卡。「狂热赛季」新增3个关卡，完成所有新增关卡的普通难度即可领取【嵌晶玉】×300等奖励。",
-      "kind": "",
+      "name": "行军者的报到",
+      "startsAt": 1797393600000,
+      "endsAt": 1799272799000,
+      "cover": "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/activity/activity_tab_bg_mimino.png",
+      "description": "",
+      "kind": "馈赠活动",
       "todo": [],
       "done": [],
       "site": {
         "source": "sra",
         "name": "SRA 公共 API",
-        "at": 1795080959933
+        "at": 1798292735754
       }
     },
     {
-      "id": "frostland/「理智补给」限时活动",
+      "id": "frostland/方兴！竞技大会！",
       "game": "frostland",
-      "name": "「理智补给」限时活动",
-      "startsAt": 1795032000000,
-      "endsAt": 1795636800000,
-      "description": "活动期间，每日完成指定任务即可领取理智补给奖励【理智消耗许可】及【应急理智加强剂】。",
+      "name": "方兴！竞技大会！",
+      "startsAt": 1797393600000,
+      "endsAt": 1799272799000,
+      "cover": "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/activity/bg_activity_tab_double_assault_v2.png",
+      "description": "在那遥远、炽热、华丽至极的武陵边缘，真正足以烧穿塔卫二的热情赛事，再度开启了！",
+      "kind": "含试用干员",
+      "todo": [],
+      "done": [],
+      "site": {
+        "source": "sra",
+        "name": "SRA 公共 API",
+        "at": 1798292735754
+      }
+    },
+    {
+      "id": "frostland/分拣吧！管礼员",
+      "game": "frostland",
+      "name": "分拣吧！管礼员",
+      "startsAt": 1797998400000,
+      "endsAt": 1799272799000,
+      "cover": "https://web.hycdn.cn/upload/image/20261221/bbe5d96ab2135af1082b40791cb20810.jpg",
+      "description": "前往网页活动，对传送带上的礼盒进行分拣，体验不同关卡，可领取【嵌晶玉】×300、【折金票】活动奖励。",
+      "kind": "趣味活动",
+      "todo": [],
+      "done": [],
+      "site": {
+        "source": "sra",
+        "name": "SRA 公共 API",
+        "at": 1798292735754
+      }
+    },
+    {
+      "id": "frostland/理智补给",
+      "game": "frostland",
+      "name": "理智补给",
+      "startsAt": 1798660800000,
+      "endsAt": 1799265599000,
+      "cover": "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/activity/activity_tab_bg_stamina.png",
+      "description": "",
       "kind": "限时活动",
       "todo": [],
       "done": [],
       "site": {
         "source": "sra",
         "name": "SRA 公共 API",
-        "at": 1795080959933
+        "at": 1798292735754
       }
     }
   ],
@@ -441,21 +462,45 @@
       "path": "data/demo-images/7320b646ae929ca78e0b.jpeg",
       "mediaType": "image/jpeg"
     },
-    "https://web.hycdn.cn/upload/image/20261027/5254c742beaed7e402455815718d4880.JPG": {
-      "path": "data/demo-images/45338bc35cb1f077c2ac.jpeg",
+    "https://fastcdn.hoyoverse.com/content-v2/hkrpg/168353/f88f1bb985cf064ef0b51bf1b2d76298_3594438831678911563.jpg": {
+      "path": "data/demo-images/aa66075ba40429a39e86.jpeg",
       "mediaType": "image/jpeg"
     },
-    "https://web.hycdn.cn/upload/image/20261014/36c2e3fbd1f70b9a3402167ac404ea96.jpg": {
-      "path": "data/demo-images/bbaac9f48ccd0e6468b7.jpeg",
+    "https://web.hycdn.cn/upload/image/20261207/400f5f0fd548ffd6d5f8b86753c4c9d5.jpg": {
+      "path": "data/demo-images/c36ffcb4115bdb212e64.jpeg",
       "mediaType": "image/jpeg"
     },
-    "https://i0.hdslb.com/bfs/new_dyn/51ed4397657edcd7e2f23c0cd92bf5cb1340190821.jpg": {
-      "path": "data/demo-images/ef77dd10858d686dc19b.jpeg",
+    "https://web.hycdn.cn/upload/image/20261124/818bac8b584d3949f589963dba7b635b.jpg": {
+      "path": "data/demo-images/5d89043a5f50a02f3371.jpeg",
       "mediaType": "image/jpeg"
     },
-    "https://i0.hdslb.com/bfs/new_dyn/a559fdebf0d3f0ba1eff611eca5870331340190821.jpg": {
-      "path": "data/demo-images/e578d28bc4361bcff6a7.jpeg",
+    "https://web.hycdn.cn/upload/image/20261218/a934683c7686100722113704bbc466fe.jpg": {
+      "path": "data/demo-images/92b86aa63f89e33b900c.jpeg",
       "mediaType": "image/jpeg"
+    },
+    "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/activity/bg_activity_tab_char_guide_sweetpie.png": {
+      "path": "data/demo-images/ec36705570631459d6a6.png",
+      "mediaType": "image/png"
+    },
+    "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/activity/bg_activity_tab_wonder_build.png": {
+      "path": "data/demo-images/b40d92a6e6350b9eacfb.png",
+      "mediaType": "image/png"
+    },
+    "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/activity/activity_tab_bg_mimino.png": {
+      "path": "data/demo-images/178c8377041a0edb08b4.png",
+      "mediaType": "image/png"
+    },
+    "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/activity/bg_activity_tab_double_assault_v2.png": {
+      "path": "data/demo-images/de92a5196d1d07ac55c0.png",
+      "mediaType": "image/png"
+    },
+    "https://web.hycdn.cn/upload/image/20261221/bbe5d96ab2135af1082b40791cb20810.jpg": {
+      "path": "data/demo-images/d043f38f52f7165aeb36.jpeg",
+      "mediaType": "image/jpeg"
+    },
+    "https://data.akedata.wiki/public/images/assets/beyond/dynamicassets/gameplay/ui/sprites/activity/activity_tab_bg_stamina.png": {
+      "path": "data/demo-images/bf6d2c1bb5525ef8c807.png",
+      "mediaType": "image/png"
     }
   }
 }

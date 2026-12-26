@@ -1,22 +1,24 @@
 {
   "base": "http://127.0.0.1:8080/app-demo/index.html?validate=1",
-  "rail": ["助手", "干预", "游戏", "脚本", "编排", "定时", "设置"],
-  "banned": ["当前连接没有提供这个功能"],
+  "rail": ["MultiGameAssistant", "干预助手", "脚本助手", "编排助手", "定时", "设置"],
+  "banned": ["当前连接没有提供这个功能", "测试版", "测试中", "实时模式", "实时操作", "电脑操作"],
   "urls": [
     { "name": "scripts", "hash": "#/p/scripts", "must": ["脚本", "MAA", "MaaEnd", "三月七小助手"] },
-    { "name": "scripts-detail", "hash": "#/p/scripts/daily-helper", "must": ["三月七小助手", "每日任务", "材料速刷"] },
+    { "name": "scripts-detail", "hash": "#/p/scripts", "click": [".script-row:nth-of-type(3)"], "must": ["三月七小助手", "每日任务", "材料速刷", "在后台桌面运行"] },
     { "name": "pipelines", "hash": "#/p/pipelines", "must": ["每天早上的日常"] },
     { "name": "pipeline-canvas", "hash": "#/p/pipelines/morning-daily", "must": ["每天早上的日常", "MAA", "MaaEnd"] },
     { "name": "runs", "hash": "#/p/runs", "must": ["出错", "三月七小助手"] },
     { "name": "games", "hash": "#/p/games", "rail": [], "must": ["崩坏：星穹铁道", "明日方舟"] },
-    { "name": "game-detail", "hash": "#/p/games/startrail", "rail": [], "must": ["崩坏：星穹铁道", "活动"] },
+    { "name": "game-detail", "hash": "#/p/games/startrail", "rail": [], "must": ["崩坏：星穹铁道", "活动", "日常 · 周常", "每日实训"] },
     { "name": "chat", "hash": "#/chat", "must": ["优化脚本：三月七小助手", "交回了", "监控", "进行中"] },
-    { "name": "session-diag", "hash": "#/s/s-diag", "must": ["模拟器卡在启动页", "允许本次"] },
-    { "name": "skills", "hash": "#/p/skills", "must": ["脚本包", "游戏包", "核心技能", "pipeline-planning"] },
-    { "name": "skillhub", "hash": "#/p/skills/hub", "must": ["技能库", "MAA", "MultiGameAssistant"] },
+    { "name": "session-intervene", "hash": "#/a/intervene", "must": ["模拟器卡在启动页", "允许本次"] },
+    { "name": "skills", "hash": "#/p/skills/close-event-notice", "must": ["脚本包", "游戏包", "核心技能", "close-event-notice"] },
+    { "name": "skillhub", "hash": "#/p/skills/hub", "click": [".skills-fold >> text=明日方舟"], "must": ["技能库", "MAA", "MultiGameAssistant", "官方"] },
     { "name": "schedule", "hash": "#/schedule", "must": ["看新版本和公告", "每天早上的日常", "领周常奖励"] },
     { "name": "daily-report", "hash": "#/p/daily-report", "must": ["日报"] },
     { "name": "feishu", "hash": "#/settings/feishu", "must": ["远程连接", "QQ 机器人", "MGA 助手"] },
+    { "name": "usage", "hash": "#/settings/usage", "must": ["合计 token", "干预助手", "DeepSeek V3"] },
+    { "name": "backdesk", "hash": "#/settings/backdesk", "must": ["后台桌面", "运行中"] },
     { "name": "settings", "hash": "#/settings", "must": ["设置"] }
   ]
 }

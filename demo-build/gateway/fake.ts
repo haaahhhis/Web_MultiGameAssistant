@@ -3,7 +3,7 @@
 import { Requests, Notifications, Pipeline, taskMessage, relayMessage } from '@adg/protocol';
 import snapshot from '../../data/demo-games.json';
 import { clock } from '../scenarios/clock.ts';
-import type { RequestMethod, RequestParams, RequestResult, NotificationMethod, NotificationParams } from '@adg/protocol';
+import type { GameRoutine, UsageRow, RequestMethod, RequestParams, RequestResult, NotificationMethod, NotificationParams } from '@adg/protocol';
 
 export interface RpcCall { method: string; params?: any }
 /* params AND results compile-time typed; runtime zod check under ?validate=1 */
@@ -13,20 +13,27 @@ const VALIDATE = new URLSearchParams(location.search).has('validate');
 const later = (run: () => void, ms: number) => clock.schedule(run, ms);
 
 /* capabilities the plugins actually gate on — derived from every Requests entry's `capability` */
-const CAPABILITIES = [...new Set(Object.values(Requests as Record<string, { capability: string | null }>).map(r => r.capability).filter(Boolean))].map(id => ({ id: id!, version: 1 }));
+/* 测试版功能 (实时模式, 实时操作 and the page that turns them on) are left out, as they are in the app until someone turns them on */
+const TEST_ONLY = new Set(['beta', 'live-mode', 'live-control']);
+const CAPABILITIES = [...new Set(Object.values(Requests as Record<string, { capability: string | null }>).map(r => r.capability).filter(Boolean))].filter(id => !TEST_ONLY.has(id!)).map(id => ({ id: id!, version: 1 }));
 
 const OPT_REPLY = '脚本包有 2 处改动（草稿，等你确认）；卡住时间按日志节奏调成 60 秒；存了技能「清体力前先关活动公告」。';
+
+/** A 日常 / 周常 a script's log ticks off: `minutesAgo` it did, absent: not yet in this period. */
+function ticked(id: string, name: string, period: 'daily' | 'weekly', script: string, log: string, minutesAgo?: number): GameRoutine {
+  return { id, name, period, from: 'script:' + script, links: [`${script} 日志「${log}」`],
+    ...(minutesAgo === undefined ? {} : { done: { at: Date.now() - minutesAgo * 60e3, by: 'log' as const, detail: log, script } }) };
+}
 
 /* ----- world state ----- */
 export const world = {
   sessions: [
-    { id: 's-home', title: '助手', updatedAt: Date.now() - 60e3, running: false, blank: false, live: false, home: 'main' },
-    { id: 's-scripts', title: '优化脚本：三月七小助手', updatedAt: Date.now() - 300e3, running: false, blank: false, live: false, role: 'scripts', requestedBy: '助手', home: 'scripts' },
+    { id: 's-home', title: 'MultiGameAssistant', updatedAt: Date.now() - 60e3, running: false, blank: false, live: false, home: 'main' },
+    { id: 's-scripts', title: '优化脚本：三月七小助手', updatedAt: Date.now() - 300e3, running: false, blank: false, live: false, role: 'scripts', requestedBy: 'MultiGameAssistant', home: 'scripts' },
     { id: 's-daily', title: '排每天早上的日常', updatedAt: Date.now() - 3600e3, running: false, blank: false, live: false, cwd: 'D:\\MGA\\workspace', role: 'pipelines', requestedBy: '你', home: 'pipelines' },
     { id: 's-emu', title: '看模拟器是否在运行', updatedAt: Date.now() - 7200e3, running: false, blank: false, live: false },
-    // 干预's own conversation; the diagnosis waiting on an approval is a session of its own, where the approval card shows
-    { id: 's-iv', title: '干预', updatedAt: Date.now() - 19000e3, running: false, blank: false, live: false, role: 'intervene', home: 'intervene' },
-    { id: 's-diag', title: '诊断昨晚失败', updatedAt: Date.now() - 200e3, running: false, blank: false, live: false, role: 'intervene', requestedBy: '监控' },
+    // an agent keeps one conversation: the diagnosis waiting on an approval goes on in 干预助手's own
+    { id: 's-iv', title: '干预助手', updatedAt: Date.now() - 200e3, running: false, blank: false, live: false, role: 'intervene', home: 'intervene' },
     { id: 's-game', title: '游戏信息：崩坏：星穹铁道', updatedAt: Date.now() - 400e3, running: false, blank: false, live: false, role: 'games', requestedBy: '定时', home: 'games' },
   ] as any[],
   scripts: [
@@ -36,9 +43,9 @@ export const world = {
   ] as any[],
   runs: [
     { id: 'run-1', scriptId: 'emu-daily', scriptName: 'MAA', taskId: 'daily', taskTitle: '日常任务', params: {}, state: 'succeeded', startedAt: Date.now() - 5000e3, endedAt: Date.now() - 4800e3, command: ['MAA.exe', '--task', 'daily'], resources: ['adb'], tags: [], warnings: [], kind: 'task', outcome: '成功' },
-    { id: 'run-2', scriptId: 'desk-daily', scriptName: 'MaaEnd', taskId: 'clear', taskTitle: '清体力', params: {}, state: 'succeeded', startedAt: Date.now() - 4800e3, endedAt: Date.now() - 4600e3, command: ['MaaEnd.exe', '--task', 'clear'], resources: ['desktop'], tags: [], warnings: [], kind: 'task', outcome: '成功' },
-    { id: 'run-3', scriptId: 'daily-helper', scriptName: '三月七小助手', taskId: 'farm', taskTitle: '材料速刷', params: {}, state: 'failed', startedAt: Date.now() - 1200e3, endedAt: Date.now() - 1100e3, command: ['March7thAssistant.exe', '--task', 'farm'], resources: ['desktop'], tags: ['unknown-screen'], warnings: [], kind: 'task', outcome: '遇到了不认识的界面' },
-    { id: 'run-4', scriptId: 'desk-daily', scriptName: 'MaaEnd', taskId: 'claim', taskTitle: '领奖励', params: {}, state: 'running', startedAt: Date.now() - 100e3, command: ['MaaEnd.exe', '--task', 'claim'], resources: ['desktop'], tags: [], warnings: [], kind: 'task' },
+    { id: 'run-2', scriptId: 'desk-daily', scriptName: 'MaaEnd', taskId: 'clear', taskTitle: '清体力', params: {}, state: 'succeeded', startedAt: Date.now() - 4800e3, endedAt: Date.now() - 4600e3, command: ['MaaEnd.exe', '--task', 'clear'], resources: ['backdesk'], background: true, tags: [], warnings: [], kind: 'task', outcome: '成功' },
+    { id: 'run-3', scriptId: 'daily-helper', scriptName: '三月七小助手', taskId: 'farm', taskTitle: '材料速刷', params: {}, state: 'failed', startedAt: Date.now() - 1200e3, endedAt: Date.now() - 1100e3, command: ['March7thAssistant.exe', '--task', 'farm'], resources: ['backdesk'], background: true, tags: ['unknown-screen'], warnings: [], kind: 'task', outcome: '遇到了不认识的界面' },
+    { id: 'run-4', scriptId: 'desk-daily', scriptName: 'MaaEnd', taskId: 'claim', taskTitle: '领奖励', params: {}, state: 'running', startedAt: Date.now() - 100e3, command: ['MaaEnd.exe', '--task', 'claim'], resources: ['backdesk'], background: true, tags: [], warnings: [], kind: 'task' },
   ] as any[],
   incidents: [
     {
@@ -68,7 +75,7 @@ export const world = {
     },
   ] as any[],
   interventions: [
-    { id: 'iv-1', incidentId: 'inc-1', runId: 'run-3', sessionId: 's-diag', title: '干预：三月七小助手 · 材料速刷', mode: 'act' as const, state: 'running' as const, paused: true, startedAt: Date.now() - 880e3 },
+    { id: 'iv-1', incidentId: 'inc-1', runId: 'run-3', sessionId: 's-iv', title: '干预：三月七小助手 · 材料速刷', mode: 'act' as const, state: 'running' as const, paused: true, startedAt: Date.now() - 880e3 },
   ] as any[],
   pipeline: Pipeline.parse({
     id: 'morning-daily', name: '每天早上的日常',
@@ -81,12 +88,12 @@ export const world = {
     edges: ['emu', 'clear', 'farm'].map((f: string) => ({ from: f, to: 'done', when: 'always' })),
     schedule: { enabled: true, times: ['06:30'], days: [], catchUpMinutes: 30 },
   }),
-  /* work 助手 handed on, and 监控's hand-off to 干预 */
+  /* work the main agent handed on, and 监控's hand-off to 干预助手 */
   handOffs: [
-    { id: 'h-opt', fromSession: 's-home', callId: 'd1', by: '助手', to: 'scripts', toSession: 's-scripts', title: '优化脚本：三月七小助手',
+    { id: 'h-opt', fromSession: 's-home', callId: 'd1', by: 'MultiGameAssistant', to: 'scripts', toSession: 's-scripts', title: '优化脚本：三月七小助手',
       task: '最近 5 次都跑通了：按这些运行重新总结脚本包，调卡住时间，把走通的步骤存成技能。', state: 'done' as const,
       reply: OPT_REPLY, startedAt: Date.now() - 420e3, endedAt: Date.now() - 300e3 },
-    { id: 'h-iv', fromSession: 's-home', by: '监控', to: 'intervene', toSession: 's-diag', title: '三月七小助手 · 材料速刷：遇到了不认识的界面',
+    { id: 'h-iv', fromSession: 's-home', by: '监控', to: 'intervene', toSession: 's-iv', title: '三月七小助手 · 材料速刷：遇到了不认识的界面',
       task: '脚本停在一个不认识的界面，看看画面，能处理就处理。', state: 'running' as const, startedAt: Date.now() - 200e3 },
   ] as any[],
   /* the homepage canvas's pipeline, as the app draws it */
@@ -105,6 +112,24 @@ export const world = {
     ],
     schedule: { enabled: true, times: ['09:00'], days: [1, 2, 3, 4, 5], catchUpMinutes: 30 },
   }),
+  /* scripts set to run on the background desktop (后台桌面) */
+  background: ['desk-daily'] as string[],
+  /* 日常 · 周常 as the script packs list them, ticked off by the scripts' own logs */
+  routines: {
+    farecho: [
+      ticked('base', '基建换班', 'daily', 'MAA', '完成任务: 基建换班', 62), ticked('sanity', '理智作战', 'daily', 'MAA', '完成任务: 理智作战', 48),
+      ticked('recruit', '自动公招', 'daily', 'MAA', '完成任务: 自动公招', 44), ticked('credit', '信用收支', 'daily', 'MAA', '完成任务: 信用收支', 41),
+      ticked('award', '领取奖励', 'daily', 'MAA', '完成任务: 领取奖励', 38), ticked('annihilation', '剿灭作战', 'weekly', 'MAA', '本周剿灭已完成'),
+    ],
+    frostland: [
+      { id: 'own-daily', name: '每日事务', period: 'daily' as const, from: 'own', links: [], done: { at: Date.now() - 30 * 60e3, by: 'user' as const } },
+      { id: 'own-weekly', name: '每周事务', period: 'weekly' as const, from: 'own', links: [] },
+    ],
+    startrail: [
+      ticked('daily-training', '每日实训', 'daily', '三月七小助手', '每日实训已完成', 55), ticked('power', '清体力', 'daily', '三月七小助手', '清体力'),
+      ticked('echo-of-war', '历战余响', 'weekly', '三月七小助手', '历战余响本周奖励次数已用完', 50), ticked('divergent', '差分宇宙', 'weekly', '三月七小助手', '差分宇宙固定次数已全部完成'),
+    ],
+  } as Record<string, GameRoutine[]>,
   feishu: { appId: 'cli_a1b2c3d4e5f60718', enabled: true, connected: true, bot: 'MGA 助手', users: [{ openId: 'ou_demo', name: '演示用户' }] },
 };
 
@@ -117,14 +142,14 @@ export const sessionEvents: Record<string, any[]> = {
     ev('turn/start'),
     ev('user/message', { messageId: 'h1', content: text('三月七小助手这周都跑通了，帮我优化一下脚本'), origin: { kind: 'user', human: true } }),
     ev('step/start', { step: 1 }),
-    ev('assistant/message', { messageId: 'h2', content: [{ type: 'other', kind: 'tool-call', callId: 'd1', name: 'agent_delegate', arguments: '{"agent":"脚本","task":"优化脚本：三月七小助手"}' }] }),
-    ev('tool/call', { callId: 'd1', name: 'agent_delegate', arguments: '{"agent":"脚本","task":"优化脚本：三月七小助手"}' }),
-    ev('tool/result', { callId: 'd1', isError: false, content: text('已交给「脚本」') }),
-    ev('assistant/message', { messageId: 'h3', content: text('交给「脚本」了，它做完会回到这里。') }),
+    ev('assistant/message', { messageId: 'h2', content: [{ type: 'other', kind: 'tool-call', callId: 'd1', name: 'agent_delegate', arguments: '{"agent":"脚本助手","task":"优化脚本：三月七小助手"}' }] }),
+    ev('tool/call', { callId: 'd1', name: 'agent_delegate', arguments: '{"agent":"脚本助手","task":"优化脚本：三月七小助手"}' }),
+    ev('tool/result', { callId: 'd1', isError: false, content: text('已交给「脚本助手」') }),
+    ev('assistant/message', { messageId: 'h3', content: text('交给「脚本助手」了，它做完会回到这里。') }),
     ev('step/end', { step: 1 }),
     ev('turn/end', { reason: { kind: 'completed' } }),
     ev('turn/start', { turn: 2 }),
-    ev('user/message', { turn: 2, messageId: 'h4', content: text(relayMessage({ agent: '脚本', asker: '你', title: '优化脚本：三月七小助手', ok: true, reply: OPT_REPLY })), origin: { kind: 'handoff', human: false } }),
+    ev('user/message', { turn: 2, messageId: 'h4', content: text(relayMessage({ agent: '脚本助手', asker: '你', title: '优化脚本：三月七小助手', ok: true, reply: OPT_REPLY })), origin: { kind: 'handoff', human: false } }),
     ev('step/start', { turn: 2, step: 1 }),
     ev('assistant/message', { turn: 2, messageId: 'h5', content: text('优化好了：脚本包有 2 处改动等你确认，卡住时间调成 60 秒，还存了一个技能「清体力前先关活动公告」。') }),
     ev('step/end', { turn: 2, step: 1 }),
@@ -132,24 +157,11 @@ export const sessionEvents: Record<string, any[]> = {
   ],
   's-scripts': [
     ev('turn/start'),
-    ev('user/message', { messageId: 'o1', content: text(taskMessage('助手', '优化脚本：三月七小助手', '最近 5 次都跑通了：按这些运行重新总结脚本包，调卡住时间，把走通的步骤存成技能。', true)), origin: { kind: 'handoff', human: false } }),
+    ev('user/message', { messageId: 'o1', content: text(taskMessage('MultiGameAssistant', '优化脚本：三月七小助手', '最近 5 次都跑通了：按这些运行重新总结脚本包，调卡住时间，把走通的步骤存成技能。', true)), origin: { kind: 'handoff', human: false } }),
     ev('step/start', { step: 1 }),
     ev('assistant/message', { messageId: 'o2', content: text(OPT_REPLY) }),
     ev('step/end', { step: 1 }),
     ev('turn/end', { reason: { kind: 'completed' } }),
-  ],
-  's-diag': [
-    ev('turn/start'),
-    ev('user/message', { messageId: 'm1', content: text(taskMessage('监控', '三月七小助手 · 材料速刷：遇到了不认识的界面', '昨晚的日常为什么失败？脚本停在一个不认识的界面，看看画面，能处理就处理。', true)), origin: { kind: 'handoff', human: false } }),
-    ev('step/start', { step: 1 }),
-    ev('assistant/message', { messageId: 'm2', content: [{ type: 'other', kind: 'tool-call', callId: 'c1', name: 'read_log', arguments: '{"path":"logs/run.log"}' }] }),
-    ev('tool/call', { callId: 'c1', name: 'read_log', arguments: '{"path":"logs/run.log"}' }),
-    ev('tool/result', { callId: 'c1', isError: false, content: text('[09:00:21] 模拟器卡在启动页，等待超时') }),
-    ev('assistant/message', { messageId: 'm2b', content: text('模拟器卡在启动页，需要重启才能恢复。') }),
-    ev('step/end', { step: 1 }),
-    ev('step/start', { step: 2 }),
-    ev('tool/call', { callId: 'c2', name: 'pwsh', arguments: '{\"cmd\":\"Restart-Emulator\"}' }),
-    ev('approval/asked', { approvalId: 'ap-1', toolName: 'pwsh', callId: 'c2', reason: '需要你的批准：重启模拟器' }),
   ],
   's-iv': [
     ev('turn/start'),
@@ -158,6 +170,17 @@ export const sessionEvents: Record<string, any[]> = {
     ev('assistant/message', { messageId: 'v2', content: text('看过了：重跑后清体力已经完成，不用再处理。') }),
     ev('step/end', { step: 1 }),
     ev('turn/end', { reason: { kind: 'completed' } }),
+    ev('turn/start', { turn: 2 }),
+    ev('user/message', { turn: 2, messageId: 'm1', content: text(taskMessage('监控', '三月七小助手 · 材料速刷：遇到了不认识的界面', '昨晚的日常为什么失败？脚本停在一个不认识的界面，看看画面，能处理就处理。', true)), origin: { kind: 'handoff', human: false } }),
+    ev('step/start', { turn: 2, step: 1 }),
+    ev('assistant/message', { turn: 2, messageId: 'm2', content: [{ type: 'other', kind: 'tool-call', callId: 'c1', name: 'read_log', arguments: '{"path":"logs/run.log"}' }] }),
+    ev('tool/call', { turn: 2, callId: 'c1', name: 'read_log', arguments: '{"path":"logs/run.log"}' }),
+    ev('tool/result', { turn: 2, callId: 'c1', isError: false, content: text('[09:00:21] 模拟器卡在启动页，等待超时') }),
+    ev('assistant/message', { turn: 2, messageId: 'm2b', content: text('模拟器卡在启动页，需要重启才能恢复。') }),
+    ev('step/end', { turn: 2, step: 1 }),
+    ev('step/start', { turn: 2, step: 2 }),
+    ev('tool/call', { turn: 2, callId: 'c2', name: 'pwsh', arguments: '{\"cmd\":\"Restart-Emulator\"}' }),
+    ev('approval/asked', { turn: 2, approvalId: 'ap-1', toolName: 'pwsh', callId: 'c2', reason: '需要你的批准：重启模拟器' }),
   ],
   's-daily': [
     ev('turn/start'),
@@ -185,7 +208,7 @@ export const sessionEvents: Record<string, any[]> = {
 
 /* each script's stall time is learned from its own successful runs */
 const monitorSettings = {
-  defaultStallSeconds: 60, notifyWarnings: true, screenshot: false, intervene: 'act' as const, interventionsPerDay: 200,
+  defaultStallSeconds: 60, notifyWarnings: true, screenshot: false, keepScreenshotDays: 3, intervene: 'act' as const, interventionsPerDay: 200,
   scriptStall: {
     'emu-daily': { seconds: 150, by: 'learned' as const, samples: [92, 118, 131, 140, 126], at: Date.now() - 2 * 864e5 },
     'desk-daily': { seconds: 90, by: 'learned' as const, samples: [48, 61, 70, 55, 66], at: Date.now() - 3 * 864e5 },
@@ -262,6 +285,39 @@ function nextClock(hour: number, minute: number, weekday?: number) {
   return at.getTime();
 }
 
+/** The script page's 启动游戏: PC game scripts can run on the background desktop. */
+function launchView(scriptId: string) {
+  if (scriptId === 'emu-daily') return { settings: { mode: 'auto' as const, androidPackage: 'com.hypergryph.arknights' }, game: { name: '明日方舟', androidPackage: 'com.hypergryph.arknights', selfLaunch: '脚本会自己在模拟器里打开游戏' }, uses: { adb: true, desktop: false } };
+  return { settings: { mode: 'auto' as const, background: world.background.includes(scriptId) }, game: { name: scriptId === 'desk-daily' ? '明日方舟：终末地' : '崩坏：星穹铁道', selfLaunch: '脚本会自己启动游戏' }, uses: { adb: false, desktop: true },
+    ...(scriptId === 'daily-helper' ? { background: { support: 'yes' as const, resolution: '1920x1080' } } : {}) };
+}
+/** 设置 → 后台桌面: set up, signed in, one run in it. */
+const backdesk = () => ({
+  state: 'ready' as const, text: '后台桌面正在运行，窗口已隐藏', settings: { width: 1920, height: 1080 }, session: 3, windowVisible: false, setupDone: true, noPassword: false, runs: 1, logFile: 'D:\\MGA\\logs\\backdesk.log',
+});
+/** 设置 → 用量: a week of made-up calls, busiest in the hours the daily pipelines run. */
+const USED = [
+  { agent: 'main', sub: false, provider: 'deepseek', model: 'deepseek-chat', hour: 9, calls: 14, input: 46e3, output: 9e3, cacheRead: 390e3 },
+  { agent: 'intervene', sub: true, provider: 'claude', model: 'claude-sonnet', hour: 9, calls: 9, input: 38e3, output: 6e3, cacheRead: 210e3 },
+  { agent: 'games', sub: false, provider: 'deepseek', model: 'deepseek-chat', hour: 12, calls: 11, input: 52e3, output: 8e3, cacheRead: 260e3 },
+  { agent: 'scripts', sub: true, provider: 'deepseek', model: 'deepseek-chat', hour: 20, calls: 12, input: 61e3, output: 11e3, cacheRead: 300e3 },
+  { agent: 'pipelines', sub: false, provider: 'qwen', model: 'qwen-max', hour: 21, calls: 4, input: 17e3, output: 3e3, cacheRead: 82e3 },
+];
+const DAY_LOAD = [0.7, 1.1, 0.6, 1.3, 0.9, 1.5, 1];
+function usageReport(since: number, until: number) {
+  const rows: UsageRow[] = [];
+  for (const day = new Date(since); day.getTime() < until; day.setDate(day.getDate() + 1)) {
+    USED.forEach((u, i) => {
+      const at = new Date(day); at.setHours(u.hour, 0, 0, 0);
+      const load = DAY_LOAD[(day.getDate() + i * 2) % DAY_LOAD.length]!;
+      const n = (v: number) => Math.round(v * load);
+      if (at.getTime() <= until) rows.push({ hour: at.getTime(), agent: u.agent, sub: u.sub, provider: u.provider, model: u.model, calls: Math.max(1, n(u.calls)), input: n(u.input), output: n(u.output), cacheRead: n(u.cacheRead), cacheWrite: 0, reasoning: 0 });
+    });
+  }
+  return { since, until, rows, agents: [{ id: 'main', name: 'MultiGameAssistant' }, { id: 'intervene', name: '干预助手' }, { id: 'games', name: '游戏助手' }, { id: 'scripts', name: '脚本助手' }, { id: 'pipelines', name: '编排助手' }], sessions: 12, pending: 0, missing: 0 };
+}
+const usagePrices = { currency: '¥', models: { 'deepseek/deepseek-chat': { input: 2, output: 8, cacheRead: 0.2 }, 'claude/claude-sonnet': { input: 21, output: 105, cacheRead: 2.1 }, 'qwen/qwen-max': { input: 2.4, output: 9.6 } } };
+
 /* ----- responders ----- */
 const ok = <T>(r: T) => r;
 const handlers: { [M in RequestMethod]?: Handler<M> } = {
@@ -272,10 +328,10 @@ const handlers: { [M in RequestMethod]?: Handler<M> } = {
   }),
   'sessions/list': () => ok({ items: world.sessions }),
   'roles/list': () => ok({ items: [
-    { id: 'intervene', name: '干预', description: '脚本出问题时看画面、动手排除', order: 1 },
-    { id: 'games', name: '游戏', description: '读活动日历，进游戏看你的进度', order: 2 },
-    { id: 'scripts', name: '脚本', description: '安装、读懂和优化脚本', order: 3 },
-    { id: 'pipelines', name: '编排', description: '把脚本排成流水线、设定时', order: 4 },
+    { id: 'intervene', name: '干预助手', description: '脚本出错、卡住时处理', order: 1 },
+    { id: 'games', name: '游戏助手', description: '读游戏活动和资讯、写日报、添加游戏', order: 2 },
+    { id: 'scripts', name: '脚本助手', description: '安装和介绍脚本、检查脚本包、合并技能', order: 3 },
+    { id: 'pipelines', name: '编排助手', description: '新建、修改流水线和它们的定时，运行流水线', order: 4 },
   ] }),
   'agents/home': (p) => ok({ sessionId: world.sessions.find(s => s.home === p.agentId)?.id ?? 's-home' }),
   'sessions/lastReplies': (p) => ok({ items: p.sessionIds.map(id => {
@@ -291,7 +347,8 @@ const handlers: { [M in RequestMethod]?: Handler<M> } = {
   'reminders/remove': () => ok({}),
   'instances/others': () => ok({ others: [] }),
   'notify/notices': () => ok({ items: [] }),
-  'models/agentModels': () => ok({ agents: {}, subAgents: null, subAgentsOf: {} }),
+  'models/agentModels': () => ok({ agents: {}, subAgents: null, subAgentsOf: {}, fallbacks: { agents: [{ provider: 'claude', model: 'claude-sonnet' }, { provider: 'ollama', model: 'qwen3:8b' }], subAgents: [{ provider: 'qwen', model: 'qwen-max' }] } }),
+  'models/setFallbacks': () => ok({}),
   'models/setAgentModel': () => ok({}),
   'about/info': () => ok({ edition: 'other' as const }),
   'providers/balance': () => ok({ balance: null }),
@@ -303,7 +360,8 @@ const handlers: { [M in RequestMethod]?: Handler<M> } = {
   'scripts/guide': () => ok({ guide: null }),
   'packs/history': () => ok({ items: [] }),
   'games/icon': () => ok({}),
-  'scripts/settings': () => ok({ apiBase: 'https://api.github.com', downloadMirror: '', mirrorFallback: true, tokenRef: 'GITHUB_TOKEN', keepVersions: 3, includePrereleases: false, cdkRef: 'MIRRORCHYAN_CDK', autoUpdate: 'ask' as const, tokenConfigured: false, cdkConfigured: false }),
+  'games/android/app': () => ok({}),
+  'scripts/settings': () => ok({ apiBase: 'https://api.github.com', downloadMirror: '', mirrorFallback: true, tokenRef: 'GITHUB_TOKEN', includePrereleases: false, cdkRef: 'MIRRORCHYAN_CDK', autoUpdate: 'ask' as const, tokenConfigured: false, cdkConfigured: false }),
   'sessions/create': () => {
     const s = { id: 's-' + Math.random().toString(36).slice(2, 8), title: null, updatedAt: Date.now(), running: false, blank: true, live: false, cwd: 'D:\\MGA\\workspace' };
     world.sessions.unshift(s);
@@ -312,9 +370,9 @@ const handlers: { [M in RequestMethod]?: Handler<M> } = {
   },
   'session/open': (p, push) => {
     const events = sessionEvents[p.sessionId] ?? [];
-    if (p.sessionId === 's-diag') {
+    if (p.sessionId === 's-iv') {
       // unresolved approval re-announces itself to whoever opens the session
-      push('approval/requested', { approvalId: 'ap-1', sessionId: 's-diag', toolName: 'pwsh', callId: 'c2', reason: '需要你的批准：重启模拟器' });
+      push('approval/requested', { approvalId: 'ap-1', sessionId: 's-iv', toolName: 'pwsh', callId: 'c2', reason: '需要你的批准：重启模拟器' });
     }
     return ok({
       subscriptionId: 'sub-demo', cursor: events.length, hasMore: false,
@@ -341,9 +399,21 @@ const handlers: { [M in RequestMethod]?: Handler<M> } = {
     return ok(s);
   },
   'configs/profiles': () => ok({ current: 'main', items: [{ id: 'main', name: '大号', createdAt: Date.now() - 20 * 864e5 }, { id: 'alt', name: '小号', createdAt: Date.now() - 6 * 864e5 }] }),
-  'configs/launch': (p) => ok(p.scriptId === 'emu-daily'
-    ? { settings: { mode: 'auto' as const, androidPackage: 'com.hypergryph.arknights' }, game: { name: '明日方舟', androidPackage: 'com.hypergryph.arknights', selfLaunch: '脚本会自己在模拟器里打开游戏' }, uses: { adb: true, desktop: false } }
-    : { settings: { mode: 'auto' as const }, game: { name: p.scriptId === 'desk-daily' ? '明日方舟：终末地' : '崩坏：星穹铁道', selfLaunch: '脚本会自己启动游戏' }, uses: { adb: false, desktop: true } }),
+  'configs/launch': (p) => ok(launchView(p.scriptId)),
+  'configs/launch/set': (p) => { if (p.background === true) world.background.push(p.scriptId); else if (p.background === false) world.background = world.background.filter(id => id !== p.scriptId); return ok(launchView(p.scriptId)); },
+  'backdesk/status': () => ok(backdesk()),
+  'usage/report': (p) => ok(usageReport(p.since, p.until ?? Date.now())),
+  'usage/prices': () => ok(usagePrices),
+  'usage/prices/set': (p) => ok(p),
+  // the beginner's tour has been seen: it would cover the page
+  'uiState/get': () => ok({ values: { 'tour.main': '1', 'tour.games': '1' } }),
+  'uiState/set': () => ok({ values: { 'tour.main': '1', 'tour.games': '1' } }),
+  'games/routine/set': (p, push) => {
+    const routine = world.routines[p.game]?.find(r => r.id === p.routine);
+    if (routine && p.done) routine.done = { at: Date.now(), by: 'user' as const }; else if (routine) delete routine.done;
+    push('games/changed', {});
+    return ok({});
+  },
   'configs/status': (p) => ok({ importedAt: Date.now() - 10 * 864e5, dir: 'D:\\MGA\\configs\\' + p.scriptId, profile: { id: 'main', name: '大号' }, files: [{ file: 'config.yaml', local: true, original: true, changed: false }], drift: [] }),
   'scripts/optimize': (p) => ok(p.decision === 'run' ? { sessionId: 's-scripts' } : {}),
   'scripts/summarize': (p, push) => {
@@ -357,11 +427,11 @@ const handlers: { [M in RequestMethod]?: Handler<M> } = {
   },
   'scripts/install': () => ok({ jobId: 'job-1', scriptId: 'daily-helper' }),
   'scripts/update': () => ok({ upToDate: false, jobId: 'job-2' }),
-  'scripts/settings/set': () => ok({ apiBase: 'https://api.github.com', downloadMirror: '', mirrorFallback: true, tokenRef: 'GITHUB_TOKEN', keepVersions: 3, includePrereleases: false, cdkRef: 'MIRRORCHYAN_CDK', autoUpdate: 'ask' as const }),
+  'scripts/settings/set': () => ok({ apiBase: 'https://api.github.com', downloadMirror: '', mirrorFallback: true, tokenRef: 'GITHUB_TOKEN', includePrereleases: false, cdkRef: 'MIRRORCHYAN_CDK', autoUpdate: 'ask' as const }),
   'pipelines/list': () => ok({ items: [world.pipeline, world.early].map(p => ({ id: p.id, name: p.name, nodes: p.nodes.length, draft: false, schedule: p.schedule })) }),
   'pipelines/get': (p: any) => ok(p.id === world.early.id ? world.early : world.pipeline),
   'pipelines/save': (p) => { Object.assign(world.pipeline, p.pipeline); return ok({ pipeline: world.pipeline, check: { ok: true, issues: [], serialized: [] } }); },
-  'pipelines/check': (p) => p.pipeline.id === world.early.id ? ok({ ok: true, issues: [], serialized: [], estimateMinutes: 49 }) : ok({ ok: true, issues: [{ level: 'info' as const, message: '「MaaEnd·清体力」和「三月七小助手·材料速刷」都要用桌面鼠标键盘，会自动排队依次运行。' }], serialized: [{ a: 'clear', b: 'farm', resource: 'desktop' }], estimateMinutes: 4 }),
+  'pipelines/check': (p) => p.pipeline.id === world.early.id ? ok({ ok: true, issues: [], serialized: [], estimateMinutes: 49 }) : ok({ ok: true, issues: [{ level: 'info' as const, message: '「MaaEnd·清体力」和「三月七小助手·材料速刷」都要用后台桌面的鼠标键盘，会自动排队依次运行。' }], serialized: [{ a: 'clear', b: 'farm', resource: 'backdesk' }], estimateMinutes: 4 }),
   'pipelines/run': (p, push) => {
     const pending = { state: 'pending' as const, runIds: [], attempts: 0 };
     const run: any = { id: 'prun-' + Date.now(), pipelineId: world.pipeline.id, pipelineName: world.pipeline.name, trigger: { kind: 'manual' as const }, state: 'running' as const, startedAt: Date.now(), nodes: Object.fromEntries(world.pipeline.nodes.map((n: any) => [n.id, { ...pending }])) };
@@ -420,7 +490,7 @@ const handlers: { [M in RequestMethod]?: Handler<M> } = {
   'emulators/start': () => ok({} as any),
   'emulators/stop': () => ok({} as any),
   'emulators/settings/set': () => ok({} as any),
-  'permissions/get': () => ok({ mode: 'ask', recent: [] } as any),
+  'permissions/get': () => ok({ mode: 'standard', areas: {}, recent: [] } as any),
   'permissions/set': () => ok({} as any),
   'persona/get': () => ok({ items: [] } as any),
   'persona/set': () => ok({} as any),
@@ -429,7 +499,7 @@ const handlers: { [M in RequestMethod]?: Handler<M> } = {
   'intervene/list': () => ok({ items: world.interventions }),
   'games/list': () => {
     const games = snapshot.games.filter(g => g.builtin || followed.has(g.sra));
-    return ok({ games: games.map(g => ({ ...g, sra: [g.sra] })), activities: snapshot.activities.filter(a => games.some(g => g.id === a.game)), settings: { report: { enabled: true, at: '09:00', games: [], soonDays: 3, ai: true }, followed: [...followed] }, report: { next: Date.now() + 14 * 3600e3 } } as any);
+    return ok({ games: games.map(g => ({ ...g, sra: [g.sra], routines: world.routines[g.id] ?? [], resets: { daily: nextClock(4, 0), weekly: nextClock(4, 0, 1) } })), activities: snapshot.activities.filter(a => games.some(g => g.id === a.game)), settings: { report: { enabled: true, at: '09:00', games: [], soonDays: 3, ai: true }, followed: [...followed] }, report: { next: Date.now() + 14 * 3600e3 } } as any);
   },
   'notify/conversations': () => ok({ items: [] } as any),
   'games/refresh': (p, push) => { push('games/changed', {}); return ok({ results: snapshot.games.filter(g => (!p.game || g.id === p.game) && (g.builtin || followed.has(g.sra))).map(g => ({ game: g.id, ok: g.refreshed.ok, count: snapshot.activities.filter(a => a.game === g.id).length, detail: 'API 图片快照；构建前刷新' })) }); },
@@ -467,13 +537,13 @@ const handlers: { [M in RequestMethod]?: Handler<M> } = {
   'approval/respond': (p: any, push) => {
     push('approval/resolved', { approvalId: p.approvalId ?? 'ap-1', outcome: 'allowed-once' });
     const tail = [
-      ev('approval/decided', { approvalId: 'ap-1', outcome: 'allowed-once' }),
-      ev('tool/result', { step: 2, callId: 'c2', isError: false, content: text('模拟器已重启，日常任务重跑成功。') }),
-      ev('assistant/message', { step: 2, messageId: 'm3', content: text('模拟器卡在启动页，已重启并重跑成功。下次遇到同样的情况我会直接这样处理，要把这次的做法存成技能吗？') }),
-      ev('step/end', { step: 2 }),
-      ev('turn/end', { reason: { kind: 'completed' } }),
+      ev('approval/decided', { turn: 2, approvalId: 'ap-1', outcome: 'allowed-once' }),
+      ev('tool/result', { turn: 2, step: 2, callId: 'c2', isError: false, content: text('模拟器已重启，日常任务重跑成功。') }),
+      ev('assistant/message', { turn: 2, step: 2, messageId: 'm3', content: text('模拟器卡在启动页，已重启并重跑成功。下次遇到同样的情况我会直接这样处理，要把这次的做法存成技能吗？') }),
+      ev('step/end', { turn: 2, step: 2 }),
+      ev('turn/end', { turn: 2, reason: { kind: 'completed' } }),
     ];
-    tail.forEach((e, i) => later(() => { sessionEvents['s-diag'].push(e); push('session/event', { subscriptionId: 'sub-demo', event: e } as any); }, 400 + i * 700));
+    tail.forEach((e, i) => later(() => { sessionEvents['s-iv'].push(e); push('session/event', { subscriptionId: 'sub-demo', event: e } as any); }, 400 + i * 700));
     return ok({});
   },
 };
